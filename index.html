@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ST.FASHION — pilihan fashion pria modern untuk gaya sehari-hari. Pesan langsung melalui WhatsApp.">
+  <title>ST.FASHION | Men's Essentials</title>
+  <style>
+
+:root{--ink:#11110f;--muted:#77756f;--paper:#f4f2ec;--line:#e4e0d7;--gold:#c5a36a;--dark:#10100f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}
+.topbar{background:var(--dark);color:#d7c29b;text-align:center;padding:11px 16px;font-size:10px;letter-spacing:3px;font-weight:700}
+header{height:82px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;background:rgba(248,247,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:950;letter-spacing:3px}nav{display:flex;align-items:center;gap:32px;font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+nav a:not(.nav-cta){transition:color .2s}nav a:not(.nav-cta):hover{color:#a17d45}
+.nav-cta,.button{background:var(--ink);color:#fff;padding:15px 24px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;display:inline-block;border:1px solid var(--ink);border-radius:2px;transition:all .25s}
+.nav-cta:hover,.button:hover{background:var(--gold);border-color:var(--gold);color:#111;transform:translateY(-2px)}
+.hero{min-height:610px;display:grid;grid-template-columns:.95fr 1.05fr;background:#e9e6df;overflow:hidden}
+.hero-copy{padding:90px 8vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#9a7847;font-weight:700}
+h1{font-size:clamp(54px,7vw,100px);line-height:.9;letter-spacing:-5px;margin:26px 0;font-weight:950}
+.hero-copy p{max-width:410px;color:#5e5b55;line-height:1.9;font-size:14px;margin:0 0 34px}
+.hero-image{min-height:610px;background-color:#d2cec5;background-position:center 35%;background-size:cover;background-repeat:no-repeat;transition:background-image .6s ease}
+.section{padding:100px 7vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:42px}
+.section-head h2{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;margin:12px 0 0;font-weight:950}
+.section-head p{font-size:13px;color:var(--muted);max-width:360px;line-height:1.9;margin:0}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{background:#fff;border:1px solid #e9e6df;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.product:hover{transform:translateY(-6px);box-shadow:0 18px 42px #17171712}
+.product img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#eeece7;transition:transform .45s}
+.product:hover img{transform:scale(1.035)}.product-image-link{display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;overflow:hidden}
+.product-title-link,.product-price-link{display:block;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.product-title-link{font:inherit;font-weight:800}.product-price-link{font:inherit;font-weight:800}
+.market-modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.market-modal.open{display:flex}.market-box{background:#fff;width:min(380px,100%);padding:28px;border-radius:4px;box-shadow:0 18px 55px #0003}
+.market-box h3{margin:0 0 8px;font-size:21px}.market-box p{font-size:13px;color:#666;margin:0 0 20px;line-height:1.6}
+.market-options{display:grid;gap:10px}.market-options a{display:block;text-align:center;padding:15px;text-transform:uppercase;font-size:10px;font-weight:bold;letter-spacing:1px;color:#fff;background:#171717}
+.market-options a.tokopedia{background:#2f9e55}.market-options a.disabled{opacity:.4;pointer-events:none}
+.market-close{margin-top:15px;width:100%;padding:12px;border:1px solid #ddd;background:#fff;cursor:pointer}
+.product-info{padding:20px}.tag{font-size:9px;color:#a17d45;letter-spacing:1.8px;text-transform:uppercase;font-weight:700}
+.product h3{font-size:15px;margin:11px 0}.price{font-size:15px;font-weight:800;margin-bottom:15px}
+.order-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.order{display:block;text-align:center;border:1px solid #222;padding:12px 7px;font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;background:#fff;color:#171717;transition:all .2s}
+.order:hover{filter:brightness(.88);transform:translateY(-1px)}
+.order.whatsapp{background:#178b49;border-color:#178b49;color:#fff}.order.instagram{background:#a83d78;border-color:#a83d78;color:#fff}
+.order.tiktok{background:#171717;border-color:#171717;color:#fff}.order.tokopedia{background:#2f9e55;border-color:#2f9e55;color:#fff}
+.note{font-size:11px;color:#888;margin-top:18px;line-height:1.7}
+.banner{background:#111;color:#fff;padding:82px 7vw;display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;overflow:hidden}
+.banner:after{content:"ST";position:absolute;right:8%;top:50%;transform:translateY(-55%);font-size:clamp(150px,25vw,330px);font-weight:950;letter-spacing:-20px;color:#ffffff08;pointer-events:none}
+.banner h2{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-2px;margin:0 0 14px;font-weight:950}
+.banner p{color:#bbb;font-size:13px;line-height:1.9;margin:0}
+.banner .button{background:var(--gold);color:#111;border-color:var(--gold);white-space:nowrap;position:relative;z-index:1}
+.banner .button:hover{background:transparent;color:var(--gold)}
+footer{padding:48px 7vw;background:#eae7df;display:flex;justify-content:space-between;gap:25px;align-items:center}
+.footer-brand{font-weight:950;letter-spacing:3px;font-size:24px}footer p,footer a{font-size:11px;color:#666;line-height:2}footer a:hover{color:#9a7847}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:20;background:#178b49;color:white;border-radius:3px;padding:15px 20px;font-size:11px;font-weight:bold;letter-spacing:.5px;box-shadow:0 8px 24px #0003;transition:transform .2s}
+.wa-float:hover{transform:translateY(-3px)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;min-height:unset}.hero-copy{padding:75px 7vw}.hero-image{min-height:460px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:13px}nav a:not(.nav-cta){display:none}}
+@media(max-width:480px){header{height:68px;padding:0 5vw}.logo{font-size:22px;letter-spacing:2px}.nav-cta{padding:12px 14px;font-size:9px}
+.hero-copy{padding:65px 7vw}h1{font-size:58px;letter-spacing:-3px}.hero-image{min-height:390px}
+.section{padding:68px 5vw}.section-head{display:block}.section-head h2{font-size:30px}.section-head p{margin-top:14px}
+.products{gap:11px}.product-info{padding:13px}.product h3{font-size:13px}.price{font-size:13px}
+.order-links{gap:6px}.order{font-size:8px;padding:10px 4px}.banner{padding:60px 7vw;display:block}.banner .button{margin-top:24px}
+footer{padding:38px 6vw;display:block}.footer-right{margin-top:18px}.wa-float{right:13px;bottom:13px;padding:13px 16px;font-size:10px}}
+
+  </style>
+</head>
+<body>
+  <div class="topbar">MEN'S STYLE • EVERYDAY ESSENTIALS • STAY CONFIDENT</div>
+  <header>
+    <a class="logo" href="#">ST.FASHION</a>
+    <nav>
+      <a href="#koleksi">Koleksi</a>
+      <a href="#tentang">Tentang</a>
+      <a class="nav-cta" href="https://wa.me/6282150349977?text=Halo%20ST.FASHION%2C%20saya%20ingin%20bertanya%20tentang%20produk.">Hubungi Kami</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Modern men's wear</span>
+        <h1>LOOK<br>GOOD.<br>FEEL GOOD.</h1>
+        <p>Temukan gaya simpel dan modern untuk menemani aktivitasmu. Pilihan fashion pria yang nyaman, mudah dipadukan, dan penuh percaya diri.</p>
+        <a class="button" href="#koleksi">Jelajahi Koleksi</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Inspirasi gaya fashion pria modern"></div>
+    </section>
+
+    <section class="section" id="koleksi">
+      <div class="section-head">
+        <div><span class="eyebrow">Pilihan untuk gayamu</span><h2>KOLEKSI PILIHAN</h2></div>
+        <p>Basic essentials hingga streetwear untuk tampilan sehari-hari. Pilih produk dan pesan melalui WhatsApp, Instagram, TikTok, atau Tokopedia.</p>
+      </div>
+      <div class="products" id="product-list" aria-live="polite">
+        <p class="note">Memuat katalog produk...</p>
+      </div>
+      <p class="note">Katalog dikelola melalui products.json. Foto produk dan foto hero disimpan di folder images/.</p>
+    </section>
+
+    <section class="banner" id="tentang">
+      <div><h2>YOUR STYLE.<br>YOUR STATEMENT.</h2><p>Temukan outfit andalanmu bersama ST.FASHION.<br>Hubungi kami untuk cek stok, ukuran, dan cara pemesanan.</p></div>
+      <a class="button" href="https://wa.me/6282150349977?text=Halo%20ST.FASHION%2C%20saya%20ingin%20melihat%20katalog%20produk.">Chat WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <div><div class="footer-brand">ST.FASHION</div><p>Men's style • Everyday essentials</p></div>
+    <div class="footer-right"><a href="https://www.instagram.com/ST.FASHION1616/" target="_blank" rel="noopener">Instagram: @ST.FASHION1616</a><br><a href="https://tk.tokopedia.com/ZSsrX8xrp/" target="_blank" rel="noopener">TikTok</a> · <a href="https://tk.tokopedia.com/ZSsrX8xrp/" target="_blank" rel="noopener">Tokopedia</a><br><a href="https://wa.me/6282150349977" target="_blank" rel="noopener">WhatsApp: 0821-5034-9977</a><p>© 2026 ST.FASHION. All rights reserved.</p></div>
+  </footer>
+  <a class="wa-float" href="https://wa.me/6282150349977?text=Halo%20ST.FASHION%2C%20saya%20tertarik%20dengan%20produknya." target="_blank" rel="noopener">WhatsApp Kami ↗</a>
+
+  <div class="market-modal" id="market-modal" role="dialog" aria-modal="true" aria-labelledby="market-title">
+    <div class="market-box">
+      <h3 id="market-title">Pilih tempat membeli</h3>
+      <p id="market-product-name">Lihat produk ini di marketplace pilihan Anda.</p>
+      <div class="market-options" id="market-options"></div>
+      <button class="market-close" id="market-close" type="button">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // Produk dikelola melalui products.json; slideshow melalui hero_images.json.
+    const WHATSAPP_NUMBER = "6282150349977";
+    const INSTAGRAM_URL = "https://www.instagram.com/ST.FASHION1616/";
+    function openMarketplaceChooser(product) {
+      const modal = document.getElementById("market-modal");
+      const options = document.getElementById("market-options");
+      document.getElementById("market-product-name").textContent = product.name || "Produk ST.FASHION";
+      options.replaceChildren();
+      [
+        { label: "TikTok Shop", url: product.tiktok, cls: "" },
+        { label: "Tokopedia", url: product.tokopedia, cls: "tokopedia" }
+      ].forEach(item => {
+        const link = document.createElement("a");
+        link.textContent = item.label;
+        link.className = item.cls + (!item.url ? " disabled" : "");
+        link.href = item.url || "#";
+        if (item.url) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+        else link.setAttribute("aria-disabled", "true");
+        options.append(link);
+      });
+      modal.classList.add("open");
+    }
+    document.getElementById("market-close").addEventListener("click", () => document.getElementById("market-modal").classList.remove("open"));
+    document.getElementById("market-modal").addEventListener("click", event => { if (event.target.id === "market-modal") event.currentTarget.classList.remove("open"); });
+
+    async function loadHeroImages() {
+      const hero = document.querySelector(".hero-image");
+      try {
+        const response = await fetch("hero_images.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("hero_images.json tidak ditemukan");
+        const config = await response.json();
+        const images = Array.isArray(config) ? config : config.images;
+        const intervalSeconds = Array.isArray(config) ? 5 : Number(config.intervalSeconds) || 5;
+        const validImages = (images || []).filter(Boolean);
+        if (!validImages.length) return;
+        let current = 0;
+        const show = index => { hero.style.backgroundImage = `url("${validImages[index]}")`; };
+        show(current);
+        if (validImages.length > 1) setInterval(() => { current = (current + 1) % validImages.length; show(current); }, Math.max(2, intervalSeconds) * 1000);
+      } catch (error) {
+        console.warn("Slideshow hero belum dimuat:", error);
+      }
+    }
+
+    const rupiah = value => new Intl.NumberFormat("id-ID", {
+      style: "currency", currency: "IDR", maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+
+    function createProductCard(product) {
+      const article = document.createElement("article");
+      article.className = "product";
+
+      const imageLink = document.createElement("button");
+      imageLink.type = "button";
+      imageLink.className = "product-image-link";
+      imageLink.setAttribute("aria-label", `Pilih marketplace untuk ${product.name || "produk"}`);
+      imageLink.addEventListener("click", () => openMarketplaceChooser(product));
+      const img = document.createElement("img");
+      img.src = product.image || "";
+      img.alt = product.alt || product.name || "Foto produk ST.FASHION";
+      img.loading = "lazy";
+      img.onerror = () => { img.alt = "Foto belum ditemukan: " + (product.image || ""); img.style.minHeight = "220px"; };
+      imageLink.append(img);
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = product.category || "ST.FASHION collection";
+      const title = document.createElement("h3");
+      const titleButton = document.createElement("button");
+      titleButton.type = "button"; titleButton.className = "product-title-link";
+      titleButton.textContent = product.name || "Produk ST.FASHION";
+      titleButton.addEventListener("click", () => openMarketplaceChooser(product));
+      title.append(titleButton);
+      const price = document.createElement("div"); price.className = "price";
+      const priceButton = document.createElement("button");
+      priceButton.type = "button"; priceButton.className = "product-price-link";
+      priceButton.textContent = rupiah(product.price);
+      priceButton.addEventListener("click", () => openMarketplaceChooser(product));
+      price.append(priceButton);
+      info.append(tag, title, price);
+
+      if (product.details || (Array.isArray(product.sizes) && product.sizes.length)) {
+        const details = document.createElement("p"); details.className = "note";
+        const parts = [];
+        if (product.details) parts.push(product.details);
+        if (product.sizes && product.sizes.length) parts.push("Ukuran: " + product.sizes.join(", "));
+        details.textContent = parts.join(" · "); info.append(details);
+      }
+
+      const orderLinks = document.createElement("div"); orderLinks.className = "order-links";
+      const message = `Halo ST.FASHION, saya ingin pesan ${product.name} seharga ${rupiah(product.price)}. ${product.details || ""} Mohon info stok dan ukuran.`;
+      const destinations = [
+        { label: "Pesan WhatsApp", className: "whatsapp", href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` },
+        { label: "Pesan Instagram", className: "instagram", href: product.instagram || INSTAGRAM_URL },
+        { label: "Pesan TikTok", className: "tiktok", href: product.tiktok },
+        { label: "Beli Tokopedia", className: "tokopedia", href: product.tokopedia }
+      ];
+      destinations.forEach(destination => {
+        const link = document.createElement("a");
+        link.className = `order ${destination.className}`;
+        link.textContent = destination.label;
+        link.href = destination.href || "#";
+        if (destination.href) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+        else { link.setAttribute("aria-disabled", "true"); link.style.opacity = ".45"; link.addEventListener("click", event => event.preventDefault()); }
+        orderLinks.append(link);
+      });
+      info.append(orderLinks);
+      article.append(imageLink, info);
+      return article;
+    }
+
+    async function loadProducts() {
+      const list = document.getElementById("product-list");
+      try {
+        const response = await fetch("products.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("products.json tidak ditemukan");
+        const products = await response.json();
+        if (!Array.isArray(products)) throw new Error("Format products.json harus berupa array");
+        list.replaceChildren();
+        if (!products.length) {
+          const empty = document.createElement("p");
+          empty.className = "note";
+          empty.textContent = "Katalog sedang diperbarui. Silakan kembali lagi.";
+          list.append(empty);
+          return;
+        }
+        products.forEach(product => list.append(createProductCard(product)));
+      } catch (error) {
+        list.textContent = "Katalog belum dapat dimuat. Pastikan file products.json berada di folder yang sama dengan index.html.";
+        console.error(error);
+      }
+    }
+    loadProducts();
+    loadHeroImages();
+  </script>
+
+</body>
+</html>
