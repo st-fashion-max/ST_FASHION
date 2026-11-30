@@ -4,6 +4,7 @@
     "name": "Jaket Denim",
     "category": "Denim collection",
     "price": 1200000,
+    "intervalSeconds": 5,
     "image": "images/blue-denim.jpeg",
        "images": [
       "images/kemeja-1.jpg",
