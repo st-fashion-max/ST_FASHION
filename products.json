@@ -160,6 +160,13 @@
     "category": "Denim collection",
     "price": 1118890,
     "image": "images/st9.jpeg",
+       "intervalSeconds": 5,
+    "images": [
+      "images/black-denim.jpeg",
+      "images/New8/1.jpeg",
+      "images/New8/2.jpeg",
+      "images/New8/3.jpeg"
+    ],
     "alt": " Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
      "sizes": [
