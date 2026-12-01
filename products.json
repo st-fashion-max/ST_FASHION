@@ -33,7 +33,13 @@
     "name": "Black Denim Jacket",
     "category": "Denim collection",
     "price": 978890,
-    "image": "images/black-denim.jpeg",
+    "intervalSeconds": 5,
+    "images": [
+      "images/blue-denim.jpeg",
+      "images/2/1.jpeg",
+      "images/2/2.jpeg",
+      "images/2/3.jpeg"
+    ],
     "alt": "Black Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Black · Bahan: Denim",
      "sizes": [
