@@ -134,7 +134,13 @@
     "name": "Men's Retro Motorcycle Denim",
     "category": "Denim collection",
     "price": 998890,
-    "image": "images/st7.jpeg",
+     "intervalSeconds": 5,
+    "images": [
+      "images/st7.jpeg",
+      "images/6/1.jpeg",
+      "images/6/2.jpeg",
+      "images/6/3.jpeg"
+    ],
     "alt": "Rompi Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
      "sizes": [
