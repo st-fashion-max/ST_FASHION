@@ -56,6 +56,7 @@
     "name": "Snow flake Washed Embordered Denim Vest For Men",
     "category": "Denim collection",
     "price": 998890,
+    "intervalSeconds": 5,
     "image":[
       "images/st2.jpeg",
       "images/3/st1.jpeg",
@@ -81,6 +82,7 @@
     "name": "Denim Jacket Motorcycle Bordir Mewah",
     "category": "Denim collection",
     "price": 998890,
+    "intervalSeconds": 5,
     "image": [
       "images/st6.jpeg",
       "images/4/1.jpeg",
@@ -106,6 +108,7 @@
     "name": " Denim Jacket Original Premium",
     "category": "Denim collection",
     "price": 998890,
+    "intervalSeconds": 5,
     "image": [
       "images/st5.jpeg",
       "images/5/1.jpeg",
