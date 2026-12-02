@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hardipsingh1616-max.github.io/ST_FASHION/sitemap.xml
