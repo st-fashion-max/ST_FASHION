@@ -56,7 +56,12 @@
     "name": "Snow flake Washed Embordered Denim Vest For Men",
     "category": "Denim collection",
     "price": 998890,
-    "image": "images/st2.jpeg",
+    "image": [
+      "images/st2.jpeg",
+      "images/3/1.jpeg",
+      "images/3/2.jpeg",
+      "images/3/3.jpeg"
+    ],
     "alt": "Rompi Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
      "sizes": [
@@ -76,7 +81,12 @@
     "name": "Denim Jacket Motorcycle Bordir Mewah",
     "category": "Denim collection",
     "price": 998890,
-    "image": "images/st6.jpeg",
+    "image": [
+      "images/st6.jpeg",
+      "images/4/1.jpeg",
+      "images/4/2.jpeg",
+      "images/4/3.jpeg"
+    ],
     "alt": "Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
      "sizes": [
@@ -96,7 +106,12 @@
     "name": " Denim Jacket Original Premium",
     "category": "Denim collection",
     "price": 998890,
-    "image": "images/st5.jpeg",
+    "image": [
+     "images/st5.jpeg",
+      "images/5/1.jpeg",
+      "images/5/2.jpeg",
+      "images/5/3.jpeg"
+    ],
     "alt": "Rompi Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
      "sizes": [
