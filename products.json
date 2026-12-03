@@ -209,12 +209,18 @@
       },
    {
     "id": "st3",
-    "name": "Jaket kulit asli pria",
-    "category": "Kulitcollection",
-    "price": 1450890,
-    "image": "images/st10.jpeg",
-    "alt": "Kulit Jacket dari foto asli ST.FASHION",
-    "details": "Colour: Black · Bahan: Kulit",
+    "name": "Cross-border Four Seasons High Quality Denim Jacket Coat Heavy Lapel Embroidered Plaid Washed Vintage Denim",
+    "category": "Denim collection",
+    "price": 1550890,
+    "intervalSeconds": 5,
+    "images": [
+      "images/st10a.jpeg",
+      "images/13/1.jpeg",
+      "images/13/2.jpeg",
+      "images/13/3.jpeg"
+    ],
+    "alt": "Denim Jacket dari foto asli ST.FASHION",
+    "details": "Colour: Blue Black · Bahan: Denim",
      "sizes": [
       "M",
       "L",
