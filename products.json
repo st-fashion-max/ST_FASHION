@@ -252,7 +252,13 @@
     "name": "New Spring Denim Jacket Style Trend Retro Jacjet Youth Nostalgic Cassual Denim Jacket",
     "category": "Denim collection",
     "price": 1350890,
-    "image": "images/st15.jpeg",
+    "intervalSeconds": 5,
+    "images": [
+      "images/st15.jpeg",
+      "images/10/1.jpeg",
+      "images/10/2.jpeg",
+      "images/10/3.jpeg"
+    ],
     "alt": "Rompi Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Picture Color Blue· Bahan: Denim",
      "sizes": [
