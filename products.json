@@ -232,7 +232,13 @@
     "name": "Foreign trade Men's Fashion Armband Baseball Colar Zipper Denim Jacket Large Size",
     "category": "Denim collection",
     "price": 1450890,
-    "image": "images/st11.jpeg",
+    "intervalSeconds": 5,
+    "images": [
+      "images/st11.jpeg",
+      "images/12/1.jpeg",
+      "images/12/2.jpeg",
+      "images/12/3.jpeg"
+    ],
     "alt": "Rompi Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Denim Blue · Bahan: Denim",
      "sizes": [
