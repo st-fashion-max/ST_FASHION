@@ -560,7 +560,12 @@
     "name": "Cross-border street fashion distressed denim jacket, vintage blue washed and distressed with embroidery,trendy brand top, men's denim jacket,",
     "category": "Denim collection",
     "price": 975890,
-    "image": "images/st29.jpeg",
+     "intervalSeconds": 5,
+    "images": [
+      "images/st29.jpeg",
+      "images/8/1.jpeg",
+      "images/8/2.jpeg"      
+    ],
     "alt": "  Jacket dari foto asli ST.FASHION",
     "details": "Colour: Blue· Bahan: Denim",
      "sizes": [
