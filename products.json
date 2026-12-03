@@ -160,7 +160,13 @@
     "name": "Spring New Classic Metal Ribbed Bucckle Design Shoulder Strap Washed Denim Short Jacket",
     "category": "Denim collection",
     "price": 1218890,
-    "image": "images/st8.jpeg",
+    "intervalSeconds": 5,
+    "images": [
+      "images/st8.jpeg",
+      "images/7/1.jpeg",
+      "images/7/2.jpeg",
+      "images/7/3.jpeg"
+    ],
     "alt": " Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
      "sizes": [
@@ -185,7 +191,7 @@
       "images/st9.jpeg",
       "images/8/1.jpeg",
       "images/8/2.jpeg",
-      "images/3/3.jpeg"
+      "images/8/3.jpeg"
     ],
     "alt": " Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
@@ -199,7 +205,7 @@
     ],
     "tiktok": "",
     "tokopedia": "",
-    "instagram": ""
+    "instagram": "https://www.instagram.com/p/DgM-jYrB-Wp/?avpt=MTMyeml3a3Rva2x4aw=="
       },
    {
     "id": "st3",
