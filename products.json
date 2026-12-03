@@ -482,7 +482,13 @@
     "name": "Trendy Men's Japanese Retro Distressed Denim Jacket Unisex Street Loose Cassual Versatile Couple's Coat ",
     "category": "Denim collection",
     "price": 1215890,
-    "image": "images/st25.jpeg",
+     "intervalSeconds": 5,
+    "images": [
+      "images/st25.jpeg",
+      "images/15/1.jpeg",
+      "images/15/2.jpeg",
+      "images/15/3.jpeg"
+    ],
     "alt": " Kulit Jacket dari foto asli ST.FASHION",
     "details": "Colour: Blue· Bahan: Denim",
      "sizes": [
