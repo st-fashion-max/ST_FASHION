@@ -342,7 +342,13 @@
     "name": "American Retro Heavy-Duty Washed Workwear Jeans for Men, Distressed with Holes and Frayed Edges, Slim-Fit Long Pants, Trendy Skinny Jeans ",
     "category": "Jeans collection",
     "price": 7850890,
-    "image": "images/st35.jpeg",
+     "intervalSeconds": 5,
+    "images": [
+      "images/st35.jpeg",
+      "images/18/1.jpeg",
+      "images/18/2.jpeg",
+      "images/18/3.jpeg"
+    ],
     "alt": "Jeans For Men dari foto asli ST.FASHION",
     "details": "Colour: Blue Retro· Bahan: Denim",
      "sizes": [
