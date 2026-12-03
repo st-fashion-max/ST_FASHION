@@ -278,7 +278,13 @@
     "name": "Auntumn And Winter American Retro Denim For Men New Stylish Trendy Slim Versatile Multi-Pocket Work Jacket",
     "category": "Denim collection",
     "price": 1250890,
-    "image": "images/st12a.jpeg",
+    "intervalSeconds": 5,
+    "images": [
+      "images/st12a.jpeg",
+      "images/11/1.jpeg",
+      "images/11/2.jpeg",
+      "images/11/3.jpeg"
+    ],
     "alt": " Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: gray· Bahan: Denim",
      "sizes": [
