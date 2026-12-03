@@ -180,7 +180,13 @@
     "name": "Spring And Autumn Vintage Color Denim Long-Sleeve Shirt Japanese Retro Washed Work Shirt Casual Jacket",
     "category": "Denim collection",
     "price": 1118890,
-    "image": "images/st9.jpeg",
+     "intervalSeconds": 5,
+    "images": [
+      "images/st9.jpeg",
+      "images/8/1.jpeg",
+      "images/8/2.jpeg",
+      "images/3/3.jpeg"
+    ],
     "alt": " Denim Jacket dari foto asli ST.FASHION",
     "details": "Colour: Gray · Bahan: Denim",
      "sizes": [
