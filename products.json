@@ -365,19 +365,24 @@
        },
    {
     "id": "st3",
-    "name": "Jacket Kulit Sapi Asli ",
-    "category": "Kulit collection",
-    "price": 1350890,
-    "image": "images/st18.jpeg",
-    "alt": " Kulit Jacket dari foto asli ST.FASHION",
-    "details": "Colour: Coklat· Bahan: kulit ",
+    "name": " Trendy Men's Slim Fit Stretch Skinny Jeans with Unique Patchwork Design for Spring and Autumn",
+    "category": "Jeans collection",
+    "price": 743890,
+    "intervalSeconds": 5,
+    "images": [
+      "images/st36.jpeg",
+      "images/19/1.jpeg",
+      "images/19/2.jpeg",
+      "images/19/3.jpeg"
+    ],    "alt": " Jeans For Men dari foto asli ST.FASHION",
+    "details": "Colour: Blue· Bahan: Jeans ",
      "sizes": [
-      "M",
-      "L",
-      "XL",
-      "2XL",
-      "3XL",
-      "4XL"
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33"
     ],
     "tiktok": "",
     "tokopedia": "",
