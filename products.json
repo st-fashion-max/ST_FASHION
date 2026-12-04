@@ -468,19 +468,25 @@
     },
    {
     "id": "st3",
-    "name": "Jacket Kulit Sapi Asli ",
-    "category": "Kulit collection",
-    "price": 1350890,
-    "image": "images/st23.jpeg",
-    "alt": " Kulit Jacket dari foto asli ST.FASHION",
-    "details": "Colour: Black· Bahan: kulit ",
+    "name": "high quality  Old Jeans Men's Trendy Loose Skinny Pants High-end Trendy Brand Casual Straight Long Pants ",
+    "category": "Jeans collection",
+    "price": 650890,
+     "intervalSeconds": 5,
+    "images": [
+      "images/st40.jpeg",
+      "images/23/1.jpeg",
+      "images/23/2.jpeg",
+      "images/23/3.jpeg"
+    ],
+    "alt": " Jeans For Men dari foto asli ST.FASHION",
+    "details": "Colour: Light Blue· Bahan: Jeans ",
      "sizes": [
-    "M",
-      "L",
-      "XL",
-      "2XL",
-      "3XL",
-      "4XL"
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32"
     ], 
     "tiktok": "",
     "tokopedia": "",
@@ -488,19 +494,26 @@
      },
    {
     "id": "st3",
-    "name": "Jacket Kulit Sapi Asli ",
-    "category": "Kulit collection",
-    "price": 1350890,
-    "image": "images/st24.jpeg",
-    "alt": " Kulit Jacket dari foto asli ST.FASHION",
-    "details": "Colour: Black· Bahan: kulit ",
+    "name": "Patch patch jeans men's fashion brand stitching contrast color casual Stretch Slim scraping ripped beggar long pants men",
+    "category": "Jeans collection",
+    "price": 1250890,
+    "intervalSeconds": 5,
+    "images": [
+      "images/st41.jpeg",
+      "images/24/1.jpeg",
+      "images/24/2.jpeg",
+      "images/24/3.jpeg"
+    ],
+    "alt": " Jeans For Men dari foto asli ST.FASHION",
+    "details": "Colour: Blue· Bahan: Jeans ",
      "sizes": [
-    "M",
-      "L",
-      "XL",
-      "2XL",
-      "3XL",
-      "4XL"
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33"
+     
     ],
     "tiktok": "",
     "tokopedia": "",
