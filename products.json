@@ -785,6 +785,32 @@
     "tiktok": "",
     "tokopedia": "",
     "instagram": ""    
+  }, 
+{
+    "id": "st3",
+    "name":"Boys' autumn top, wasteland blue denim jacket, Korean style, loose fit, ripped denim, trendy and cool, stylish for boys",
+    "category": "Denim Kids collection",
+    "price": 823890,
+   "intervalSeconds": 5,
+    "images": [
+      "images/ST46.jpeg",
+      "images/29/1.jpeg",
+      "images/29/2.jpeg",
+      "images/29/3.jpeg"
+    ],
+    "alt": "  Jacket kids dari foto asli ST.FASHION",
+    "details": "Wasteland Blue Denim Jacket · Bahan: Denim",
+     "sizes": [
+      "120-6 year",
+      "130-8 year",
+      "140-10 year",
+      "150-12 year",
+      "160-14 year",
+      "170-16 year"
+    ],
+    "tiktok": "",
+    "tokopedia": "",
+    "instagram": ""    
   } 
 
  ]
