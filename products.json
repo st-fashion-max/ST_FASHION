@@ -863,7 +863,33 @@
     "tiktok": "",
     "tokopedia": "",
     "instagram": ""    
-  } 
+  }, 
+  {
+    "id": "st3",
+    "name":"Children's Clothing Boys' Autumn Denim Jacket 2026 New Spring and Autumn Style Medium and Large Children's Stylish Autumn Boys' Clothing Trendy",
+    "category": "Denim Kids collection",
+    "price": 690890,
+   "intervalSeconds": 5,
+    "images": [
+      "images/ST49.jpeg",
+      "images/33/1.jpeg",
+      "images/33/2.jpeg",
+      "images/33/3.jpeg"
+    ],
+    "alt": "  Jacket kids dari foto asli ST.FASHION",
+    "details": "color Blue Denim· Bahan: Denim",
+     "sizes": [
+      "120-6 year",
+      "130-8 year",
+      "140-10 year",
+      "150-12 year",
+      "160-14 year",
+      "170-16 year"
+    ],
+    "tiktok": "",
+    "tokopedia": "",
+    "instagram": ""    
+  }  
  ]
  
 
