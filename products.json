@@ -686,17 +686,23 @@
     "id": "st3",
     "name": "Boys' Spring and Autumn Fashion Denim Jacket Children's Clothing Spring and Autumn Style Trendy Cool Big Kids Clothes,",
     "category": "Denim Kids collection",
-    "price": 975890,
-    "image": "images/st34 (2).jpeg",
-    "alt": "  Jacket dari foto asli ST.FASHION",
-    "details": "Colour: Wildernese Mecha· Bahan: Denim",
+    "price": 686890,
+   "intervalSeconds": 5,
+    "images": [
+      "images/ST42.jpeg",
+      "images/25/1.jpeg",
+      "images/25/2.jpeg",
+      "images/25/3.jpeg"
+    ],
+    "alt": "  Jacket kids dari foto asli ST.FASHION",
+    "details": "Colour: Shadow Jacket· Bahan: Denim",
      "sizes": [
-      "M",
-      "L",
-      "XL",
-      "2XL",
-      "3XL",
-      "4XL"
+      "120-6 year",
+      "130-8 year",
+      "140-10 year",
+      "150-12 year",
+      "160-14 year",
+      "170-16 year"
     ],
     "tiktok": "",
     "tokopedia": "",
