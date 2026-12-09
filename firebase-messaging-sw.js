@@ -3,7 +3,7 @@ importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js
 importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
 
 firebase.initializeApp({
-  apiKey: "AIzaSyBFHKL4j_SlTQYYu3nemK-7oZ0EJ25ik_M",
+  apiKey: "AIzaSyBFHKl4j_SlTQYYu3nemK-7oZOEJ25ik_M",
   authDomain: "st-fashion-cc9f1.firebaseapp.com",
   projectId: "st-fashion-cc9f1",
   storageBucket: "st-fashion-cc9f1.firebasestorage.app",
