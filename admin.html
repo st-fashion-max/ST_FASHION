@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#2e2922">
+<title>Admin ST.FASHION</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+ --bg:#f4f0e8;--card:#fffdf9;--ink:#26231f;--muted:#81796d;--gold:#b58a2b;--gold-dark:#88651f;
+ --line:#e8e0d3;--red:#a8433b;--green:#24724e;--blue:#4776a8;--pink:#c14e83;--purple:#875bb0;
+ --shadow:0 12px 34px rgba(54,42,19,.07);--radius:20px
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top left,#faf7f0 0,#f4f0e8 48%,#eee8dc 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:rgba(255,253,249,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(20px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;position:sticky;top:0;z-index:20}
+.brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--gold)}
+main{max-width:1180px;margin:26px auto;padding:0 20px 50px}
+.panel{background:var(--card);border:1px solid rgba(222,214,199,.8);padding:22px;border-radius:var(--radius);margin-bottom:18px;box-shadow:var(--shadow)}
+h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.6px;margin:0 0 8px}h2{font-size:18px;letter-spacing:-.25px;margin:0 0 7px}
+.muted{color:var(--muted);font-size:13px;line-height:1.65;margin:0}.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;color:var(--gold-dark);text-transform:uppercase;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:800;color:#625b50}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;font:inherit;font-size:14px;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(181,138,43,.12)}textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--gold);color:#fff;font-weight:850;cursor:pointer;transition:transform .15s,filter .15s;box-shadow:0 5px 12px rgba(181,138,43,.15)}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.btn.secondary{background:#f3eee4;color:#55472d;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff0ed;color:var(--red);border:1px solid #f0d2cd;box-shadow:none}.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}
+.status{padding:11px 14px;background:#f5efdf;border:1px solid #e9ddbd;border-radius:12px;font-size:13px;margin:12px 0}.status.error{background:#fff0ed;border-color:#f0d2cd;color:#842c24}.status.ok{background:#eaf5ed;border-color:#d2e8d8;color:#176b43}
+.topline,.section-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.section-heading{margin:2px 0 18px}.section-heading .heading-copy{min-width:220px}.section-heading .heading-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.welcome-panel{background:linear-gradient(125deg,#2e2922 0%,#514333 62%,#765b31 100%);color:#fff;border-radius:24px;padding:25px 27px;margin-bottom:18px;box-shadow:0 18px 38px rgba(48,37,20,.16);display:flex;justify-content:space-between;align-items:center;gap:22px;overflow:hidden;position:relative}
+.welcome-panel:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:16%;top:-170px;box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 55px rgba(255,255,255,.02)}
+.welcome-panel .eyebrow{color:#e3c987}.welcome-panel h1{font-size:25px}.welcome-panel .muted{color:#e6ded0}.welcome-email{font-size:12px;color:#e8d8b8;margin-top:10px;display:inline-block}
+.welcome-metrics{display:flex;gap:10px;position:relative;z-index:1}.welcome-metric{min-width:125px;padding:14px 16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);border-radius:16px}.welcome-metric span{display:block;color:#e5dccd;font-size:11px}.welcome-metric strong{display:block;font-size:26px;margin-top:4px}
+.admin-tabs{display:flex;gap:8px;padding:7px;background:#eae3d6;border:1px solid #ded4c3;border-radius:15px;margin:0 0 18px;width:max-content;max-width:100%}.admin-tab{border:0;background:transparent;color:#766d60;padding:10px 17px;border-radius:11px;font-weight:850;cursor:pointer;white-space:nowrap}.admin-tab.active{background:#fffdf9;color:#342b1f;box-shadow:0 3px 10px rgba(47,37,20,.08)}.tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#a8433b;color:white;font-size:10px;margin-left:5px}
+.workspace{animation:fadeIn .2s ease}@keyframes fadeIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.summary-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px 18px;box-shadow:var(--shadow)}.summary-card span{display:block;color:var(--muted);font-size:12px;font-weight:700}.summary-card strong{display:block;font-size:25px;letter-spacing:-.5px;margin-top:5px}
+.filter-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-top:14px}.filter-grid .field{min-width:0}.products{display:grid;grid-template-columns:1fr;gap:11px;margin-top:14px}
+.product{display:grid;grid-template-columns:22px 64px minmax(0,1fr) auto;align-items:center;gap:14px;border:1px solid var(--line);border-radius:17px;padding:12px;background:#fff;box-shadow:0 5px 16px rgba(47,37,20,.035);transition:border-color .16s,transform .16s,box-shadow .16s}.product:hover{border-color:#d5c39d;transform:translateY(-1px);box-shadow:0 10px 22px rgba(47,37,20,.07)}.product .pick-product{width:17px;height:17px;justify-self:center;accent-color:var(--gold)}
+.product img{width:64px;height:64px;object-fit:cover;border-radius:13px;background:#f2eee7}.product strong{display:block;margin-bottom:5px;font-size:14px;line-height:1.35}.product small{color:var(--muted);font-size:11px;line-height:1.5}.product-price{font-size:14px;font-weight:900;color:#342a1c;margin:3px 0}.product-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.product-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.icon-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line);background:#f7f3eb;color:#55472d;font-size:17px;cursor:pointer}.icon-btn:hover{border-color:var(--gold);background:#f3ead5}.icon-btn.delete{background:#fff2ef;color:var(--red);border-color:#f0d2cd}
+.product-status{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:850}.product-status.active{background:#e8f4eb;color:#24724e}.product-status.inactive{background:#fff0ed;color:#a8433b}.product-category{display:inline-flex;padding:4px 8px;border-radius:99px;background:#f2eee6;color:#74654b;font-size:10px;font-weight:750}
+.topline .btn,.section-heading .btn{white-space:nowrap}.fab-add{position:fixed;right:max(22px,calc((100vw - 1180px)/2));bottom:24px;z-index:15;border-radius:999px;padding:15px 21px;box-shadow:0 12px 28px rgba(91,65,21,.25);letter-spacing:.1px}.check{display:flex;align-items:center;gap:8px;font-size:13px}.check input{width:auto}.hint{font-size:11px;color:var(--muted)}
+.photo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:12px}.photo-item{position:relative;border:1px solid var(--line);border-radius:13px;padding:7px;background:#fff}.photo-item img{display:block;width:100%;height:125px;object-fit:cover;border-radius:9px;background:#eee}.photo-item .photo-number{font-size:11px;color:var(--muted);display:block;margin:6px 0}.photo-item .remove-photo{width:100%;padding:8px;font-size:12px}
+.bulk-panel{background:#fbf8f1;border:1px solid var(--line);border-radius:17px;padding:15px 18px;margin:0 0 18px}.bulk-panel summary{cursor:pointer;font-weight:850;font-size:13px;color:#514329}.bulk-panel[open] summary{margin-bottom:14px}
+/* Chat inbox */
+.chat-toolbar{display:grid;gap:12px;margin:14px 0 16px}.chat-search{position:relative}.chat-search input{padding-left:42px;background:#fff}.chat-search:before{content:"⌕";position:absolute;left:15px;top:6px;font-size:25px;color:#938875;z-index:1}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}.filter-chip{flex:0 0 auto;border:1px solid var(--line);background:#fffdf9;color:#665e52;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:850;cursor:pointer}.filter-chip.active{background:#332d25;color:#fff;border-color:#332d25}.filter-chip[data-chat-filter="web"]{--chip:#4776a8}.filter-chip[data-chat-filter="tiktok"]{--chip:#c14e83}.filter-chip[data-chat-filter="tokopedia"]{--chip:#188b55}.filter-chip[data-chat-filter="instagram"]{--chip:#875bb0}.filter-chip.active:not([data-chat-filter="all"]){background:var(--chip);border-color:var(--chip);color:#fff}
+.chat-admin-layout{display:grid;grid-template-columns:minmax(280px,36%) minmax(0,1fr);gap:14px;margin-top:12px}.chat-inbox-wrap,.chat-thread{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}.chat-inbox-head{padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px;font-weight:900;color:#5e5549}.chat-inbox{display:grid;gap:0;max-height:600px;overflow:auto}.chat-inbox-item{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left;background:#fff;border:0;border-bottom:1px solid #f0ebe2;padding:13px;cursor:pointer;color:var(--ink)}.chat-inbox-item:hover{background:#fbf8f2}.chat-inbox-item.active{background:#f8f1e3;box-shadow:inset 3px 0 var(--gold)}.chat-avatar{width:42px;height:42px;border-radius:50%;background:#e9e0d0;color:#5a4728;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;position:relative}.platform-dot{position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border:2px solid white;border-radius:50%;background:#4776a8}.platform-dot.tiktok{background:#c14e83}.platform-dot.tokopedia{background:#188b55}.platform-dot.instagram{background:#875bb0}.chat-person{min-width:0}.chat-person strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-person small{display:block;color:var(--muted);font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-person.unread strong{font-weight:950}.chat-item-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.chat-item-time{font-size:10px;color:#9a9185;white-space:nowrap}.chat-unread-count{min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#a8433b;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}.chat-platform-label{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.2px;padding:3px 7px;border-radius:99px;background:#eaf1f8;color:#4776a8;margin-top:5px}.chat-platform-label.tiktok{background:#faeaf1;color:#a33c6d}.chat-platform-label.tokopedia{background:#e8f5ed;color:#188b55}.chat-platform-label.instagram{background:#f2eafa;color:#875bb0}
+.chat-thread{min-height:440px;display:flex;flex-direction:column}.chat-thread-title{padding:15px 17px;border-bottom:1px solid var(--line);font-weight:900;font-size:14px;background:#fffdf9}.chat-thread-messages{padding:17px;display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:280px;max-height:520px;background:#f8f6f1}.chat-admin-msg{max-width:min(82%,520px);padding:11px 14px;border-radius:16px;background:#fff;border:1px solid #ebe6dc;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5;box-shadow:0 3px 9px rgba(47,37,20,.035)}.chat-admin-msg.visitor{align-self:flex-start;border-bottom-left-radius:5px;background:#fff}.chat-admin-msg.admin{align-self:flex-end;background:#40372c;color:#fff;border-color:#40372c;border-bottom-right-radius:5px}.chat-admin-msg small{display:block;color:#a89f91;font-size:10px;margin-top:6px}.chat-admin-msg.visitor small{color:#999084}.chat-reply-form{padding:12px;border-top:1px solid var(--line);display:grid;gap:9px;background:#fff}.chat-reply-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end}.chat-reply-form textarea{width:100%;min-height:48px;max-height:130px;padding:12px;border:1px solid var(--line);border-radius:13px;font:inherit;font-size:13px;resize:vertical}.quick-reply-btn{height:46px;border:1px solid #e5d7b5;background:#fbf5e8;color:#77591e;border-radius:12px;padding:0 12px;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer}.chat-reply-form button[type="submit"]{height:46px}.quick-reply-panel{padding:11px;background:#fbf8f1;border:1px solid var(--line);border-radius:13px}.quick-reply-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:900;margin-bottom:8px}.quick-reply-list{display:grid;gap:7px}.quick-reply-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.quick-reply-use{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 10px;text-align:left;font-size:12px;color:#4d453a;cursor:pointer;min-width:0}.quick-reply-manage{border:0;background:transparent;color:#87631f;font-size:11px;font-weight:850;cursor:pointer;padding:7px}.quick-reply-small{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:11px;cursor:pointer}.quick-reply-small.delete{color:var(--red)}
+.product-dialog{border:0;padding:0;background:transparent;width:min(900px,calc(100% - 28px));max-width:900px;max-height:92vh;overflow:visible;margin:auto}.product-dialog::backdrop{background:rgba(35,29,22,.52);backdrop-filter:blur(4px)}.editor-panel{margin:0;max-height:92vh;overflow:auto;border-radius:22px;padding:22px}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.editor-head h2{margin:0}
+@media(max-width:850px){.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-admin-layout{grid-template-columns:minmax(230px,38%) minmax(0,1fr)}}
+@media(max-width:700px){.fab-add{right:16px;bottom:18px;padding:14px 18px}header{padding:13px 16px}main{margin:17px auto;padding:0 13px 35px}.panel{padding:16px;border-radius:17px}.welcome-panel{padding:20px;display:block}.welcome-metrics{margin-top:16px}.welcome-metric{flex:1;min-width:0}.welcome-metric strong{font-size:22px}.admin-tabs{width:100%}.admin-tab{flex:1}.filter-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.product{grid-template-columns:19px 58px minmax(0,1fr) auto;gap:9px;padding:10px}.product img{width:58px;height:58px}.product-actions{gap:5px}.icon-btn{width:34px;height:34px}.chat-admin-layout{grid-template-columns:1fr}.chat-inbox{max-height:255px}.chat-thread{min-height:380px}.chat-thread-messages{min-height:230px;max-height:420px}.chat-reply-row{grid-template-columns:auto minmax(0,1fr)}.chat-reply-row button[type="submit"]{grid-column:2;justify-self:end}.chat-reply-row textarea{grid-column:1/-1;grid-row:1}.quick-reply-btn{grid-column:1;grid-row:2}.chat-reply-form button[type="submit"]{grid-row:2}.product-dialog{width:100%;max-width:none;max-height:94vh;margin:auto 0 0}.editor-panel{max-height:94vh;border-radius:22px 22px 0 0;padding:18px}.summary-grid{gap:9px}.summary-card{padding:13px}}
+@media(max-width:420px){.product{grid-template-columns:18px 54px minmax(0,1fr)}.product img{width:54px;height:54px}.product-actions{grid-column:2/-1;justify-content:flex-end}.product-meta{gap:4px}.welcome-metrics{gap:7px}.welcome-metric{padding:11px}}
+</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script>
+window.addEventListener("load", function () {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./firebase-messaging-sw.js")
+      .catch(function (error) {
+        console.error("Service Worker gagal:", error);
+      });
+  }
+});
+</script>
+</head>
+<body>
+<header><div class="brand">ST<span>.</span>FASHION <small style="font-size:10px;color:#888;letter-spacing:1px">ADMIN</small></div><button id="logoutBtn" class="btn secondary hidden">Keluar</button></header>
+<main>
+<section id="loginPanel" class="panel" style="max-width:480px;margin:55px auto">
+<h1>Login Admin</h1><p class="muted">Masuk untuk mengelola katalog produk ST.FASHION.</p>
+<div class="field" style="margin-top:18px"><label for="email">Email admin</label><input id="email" type="email" autocomplete="username" value="elangaryautama@gmail.com"></div>
+<div class="field" style="margin-top:13px"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password Supabase"></div>
+<div class="actions"><button id="loginBtn" class="btn">Masuk</button></div><div id="loginStatus" class="status hidden" role="status"></div>
+</section>
+<div id="dashboard" class="hidden">
+<section class="welcome-panel">
+ <div>
+  <div class="eyebrow">ST.FASHION / ADMIN WORKSPACE</div>
+  <h1>Selamat datang kembali</h1>
+  <p class="muted">Kelola katalog dan layani pelanggan dalam satu ruang kerja.</p>
+  <span id="adminEmailLabel" class="welcome-email"></span>
+ </div>
+ <div class="welcome-metrics">
+  <div class="welcome-metric"><span>Total produk</span><strong id="dashboardProductStat">0</strong></div>
+  <div class="welcome-metric"><span>Chat belum dibaca</span><strong id="dashboardUnreadStat">0</strong></div>
+ </div>
+</section>
+<nav class="admin-tabs" aria-label="Navigasi admin">
+ <button id="tabProducts" class="admin-tab active" type="button">Produk</button>
+ <button id="tabChat" class="admin-tab" type="button">Pesan <span id="tabChatBadge" class="tab-count">0</span></button>
+</nav>
+
+<section class="workspace" id="productsView">
+ <div class="section-heading">
+  <div class="heading-copy"><div class="eyebrow">KATALOG ST.FASHION</div><h1>Kelola Produk</h1><p class="muted">Atur katalog, foto, harga, ukuran, dan tautan marketplace.</p></div>
+  <div class="heading-actions"><button id="newBtn" class="btn fab-add" type="button" aria-label="Tambah produk">＋ Produk</button></div>
+ </div>
+ <div id="mainStatus" class="status hidden" role="status"></div>
+ <div class="summary-grid">
+  <div class="summary-card"><span>Total produk</span><strong id="productTotalCount">0</strong></div>
+  <div class="summary-card"><span>Produk tampil di website</span><strong id="productActiveCount">0</strong></div>
+ </div>
+ <section class="panel">
+  <div class="topline"><div><h2>Daftar Produk</h2><p class="muted">Cari, filter, edit, atau hapus produk.</p></div><button id="refreshBtn" class="btn secondary" type="button">↻ Muat ulang</button></div>
+  <div class="filter-grid">
+   <div class="field"><label for="searchProduct">Cari produk</label><input id="searchProduct" type="search" placeholder="Cari nama, kategori, ukuran..."></div>
+   <div class="field"><label for="filterCategory">Filter kategori</label><select id="filterCategory"><option value="">Semua kategori</option></select></div>
+   <div class="field"><label for="filterStatus">Status produk</label><select id="filterStatus"><option value="">Semua status</option><option value="active">Tampil di website</option><option value="inactive">Disembunyikan</option></select></div>
+   <div class="field"><label for="sortProducts">Urutkan</label><select id="sortProducts"><option value="newest">Terbaru</option><option value="name-asc">Nama A–Z</option><option value="name-desc">Nama Z–A</option><option value="price-asc">Harga termurah</option><option value="price-desc">Harga termahal</option></select></div>
+  </div>
+  <div class="actions"><button id="resetFiltersBtn" class="btn secondary" type="button">Hapus Filter</button></div>
+  <p id="filterResultCount" class="hint"></p>
+  <div id="productList" class="products"><p class="muted">Memuat produk...</p></div>
+ </section>
+ <details class="bulk-panel">
+  <summary>Edit banyak produk sekaligus</summary>
+  <p class="muted" style="margin-bottom:12px">Centang produk yang ingin diubah. Kolom yang dikosongkan tidak akan diubah.</p>
+  <div class="grid">
+   <div class="field"><label for="bulkPrice">Harga baru (Rupiah)</label><input id="bulkPrice" type="number" min="0" step="1" placeholder="Kosongkan jika tidak diubah"></div>
+   <div class="field"><label for="bulkCategory">Kategori baru</label><input id="bulkCategory" maxlength="100" placeholder="Kosongkan jika tidak diubah"></div>
+  </div>
+  <div class="actions">
+   <button id="selectAllBtn" class="btn secondary" type="button">Pilih Semua</button>
+   <button id="clearSelectionBtn" class="btn secondary" type="button">Batalkan Pilihan</button>
+   <button id="bulkSaveBtn" class="btn" type="button">Simpan Perubahan Terpilih</button>
+  </div>
+  <p id="selectedCount" class="hint">0 produk dipilih.</p>
+  <div id="bulkStatus" class="status hidden" role="status"></div>
+ </details>
+</section>
+
+<section class="workspace hidden" id="liveChatAdmin">
+ <div class="section-heading">
+  <div class="heading-copy"><div class="eyebrow">CUSTOMER CARE</div><h1>Pesan Pelanggan <span id="chatUnreadBadge" class="tab-count">0</span></h1><p class="muted">Percakapan pelanggan website ST.FASHION.</p></div>
+  <div class="heading-actions"><button id="enablePushBtn" class="btn" type="button">Aktifkan Notifikasi HP</button><button id="chatRefreshBtn" class="btn secondary" type="button">↻ Muat ulang</button></div>
+ </div>
+ <p class="muted" id="pushStatus" role="status">Aktifkan notifikasi agar pesan baru dapat diberitahukan ke perangkat ini.</p>
+ <div class="chat-toolbar">
+  <div class="chat-search"><input id="chatSearch" type="search" placeholder="Cari nama atau kontak pelanggan..."></div>
+  <div class="filter-chips" id="chatFilterChips" aria-label="Filter sumber chat">
+   <button class="filter-chip active" type="button" data-chat-filter="all">Semua</button>
+   <button class="filter-chip" type="button" data-chat-filter="web">Web</button>
+   <button class="filter-chip" type="button" data-chat-filter="tiktok">TikTok</button>
+   <button class="filter-chip" type="button" data-chat-filter="tokopedia">Tokopedia</button>
+   <button class="filter-chip" type="button" data-chat-filter="instagram">Instagram</button>
+  </div>
+  <p class="hint">Percakapan website tampil pada filter Web. Kanal marketplace akan menampilkan data jika sumber percakapannya sudah terhubung.</p>
+ </div>
+ <div class="chat-admin-layout">
+  <aside class="chat-inbox-wrap"><div class="chat-inbox-head">Daftar Percakapan</div><div id="chatInbox" class="chat-inbox"><p class="muted" style="padding:14px">Memuat percakapan...</p></div></aside>
+  <div class="chat-thread">
+   <div id="chatThreadTitle" class="chat-thread-title">Pilih percakapan pelanggan</div>
+   <div id="chatThreadMessages" class="chat-thread-messages"><p class="muted">Pesan akan tampil di sini.</p></div>
+   <form id="chatReplyForm" class="chat-reply-form">
+    <div id="quickReplyPanel" class="quick-reply-panel hidden">
+     <div class="quick-reply-head"><span>⚡ Template Balasan</span><button id="manageQuickReplies" class="quick-reply-manage" type="button">＋ Tambah template</button></div>
+     <div id="quickReplyList" class="quick-reply-list"></div>
+    </div>
+    <div class="chat-reply-row">
+     <button id="quickReplyBtn" class="quick-reply-btn" type="button" disabled>⚡ Template</button>
+     <textarea id="chatReplyText" maxlength="4000" placeholder="Tulis balasan untuk pelanggan..." required disabled></textarea>
+     <button id="chatReplyBtn" class="btn" type="submit" disabled>Kirim</button>
+    </div>
+   </form>
+   <div id="chatAdminStatus" class="status hidden" role="status"></div>
+  </div>
+ </div>
+</section>
+
+<dialog id="editor" class="product-dialog">
+ <section class="panel editor-panel">
+  <div class="editor-head"><div><div class="eyebrow">KATALOG ST.FASHION</div><h2 id="formTitle">Tambah Produk</h2></div><button id="closeEditorBtn" class="icon-btn" type="button" aria-label="Tutup">×</button></div>
+  <form id="productForm"><input id="productId" type="hidden">
+   <div class="grid">
+    <div class="field"><label for="name">Nama produk *</label><input id="name" required maxlength="180"></div>
+    <div class="field"><label for="price">Harga (Rupiah) *</label><input id="price" type="number" min="0" step="1" required></div>
+    <div class="field"><label for="category">Kategori</label><input id="category" maxlength="100" placeholder="Contoh: Jaket, Celana, Kemeja"></div>
+    <div class="field full"><label for="description">Deskripsi / detail produk</label><textarea id="description" placeholder="Contoh: Bahan denim, warna hitam..."></textarea></div>
+    <div class="field"><label for="sizes">Ukuran</label><input id="sizes" placeholder="S, M, L, XL"><span class="hint">Pisahkan ukuran dengan koma.</span></div>
+    <div class="field"><label for="photos">Foto produk (bisa pilih beberapa)</label><input id="photos" type="file" accept="image/*" multiple><span class="hint">Foto lama tetap tersimpan sampai Anda menekan tombol Hapus Foto. Foto baru akan ditambahkan.</span></div>
+    <div class="field full"><label for="whatsapp">Link WhatsApp produk (opsional)</label><input id="whatsapp" type="url" placeholder="https://wa.me/..."></div>
+    <div class="field"><label for="instagram">Link Instagram produk</label><input id="instagram" type="url" placeholder="https://www.instagram.com/p/..."></div>
+    <div class="field"><label for="tiktok">Link TikTok produk</label><input id="tiktok" type="url" placeholder="https://..."></div>
+    <div class="field full"><label for="tokopedia">Link Tokopedia produk</label><input id="tokopedia" type="url" placeholder="https://..."></div>
+    <div class="field full"><label class="check"><input id="active" type="checkbox" checked> Tampilkan produk di website</label></div>
+   </div>
+   <div id="existingPhotos" class="photo-list" aria-live="polite"></div>
+   <div class="actions"><button id="saveBtn" class="btn" type="submit">Simpan Produk</button><button id="cancelBtn" class="btn secondary" type="button">Batal</button></div>
+  </form>
+ </section>
+</dialog>
+</div>
+</main>
+<script>
+const SUPABASE_URL="https://dgjrryotkfdxntgrygsv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_gkvQBLzrFlqBlfCIriqgpQ_LIU02A-0";
+const ADMIN_EMAIL="elangaryautama@gmail.com";
+const firebaseConfig = {
+  apiKey: "AIzaSyBFHKl4j_SlTQYYu3nemK-7oZOEJ25ik_M",
+  authDomain: "st-fashion-cc9f1.firebaseapp.com",
+  projectId: "st-fashion-cc9f1",
+  storageBucket: "st-fashion-cc9f1.firebasestorage.app",
+  messagingSenderId: "896806428139",
+  appId: "1:896806428139:web:513e5676ac96cc3b7acdae"
+};
+const FCM_VAPID_PUBLIC_KEY = "BBO8IOHVnRRD0N557IGE6lkjVo2RxB3TVsNSY-6tMPeV2WrpxdkNFTKIFOdpW3aCXMTft-RO06b5yGQbb4Uhk-k";
+
+const BUCKET="product-images";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let currentPhotos=[];let loadedProducts=[];let visibleProducts=[];const selectedProductIds=new Set();
+function renderExistingPhotos(){const root=$("existingPhotos");root.replaceChildren();if(!currentPhotos.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Belum ada foto tersimpan.";root.append(empty);return}currentPhotos.forEach((url,index)=>{const card=document.createElement("div");card.className="photo-item";const img=document.createElement("img");img.src=url;img.alt="Foto produk "+(index+1);img.loading="lazy";img.onerror=()=>{img.alt="Foto tidak dapat dimuat";};const number=document.createElement("span");number.className="photo-number";number.textContent="Foto "+(index+1)+(index===0?" · Foto utama":"");const remove=document.createElement("button");remove.type="button";remove.className="btn danger remove-photo";remove.textContent="Hapus Foto";remove.addEventListener("click",()=>{if(!confirm("Hapus foto ini dari produk? Perubahan berlaku setelah klik Simpan Produk."))return;currentPhotos.splice(index,1);renderExistingPhotos()});card.append(img,number,remove);root.append(card)})}
+function status(id,msg,type="ok"){const el=$(id);el.textContent=msg;el.className="status "+type;el.classList.remove("hidden")}
+function hideStatus(id){$(id).classList.add("hidden")}
+function rupiah(n){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0)}
+function safeUrl(s){if(!s)return null;try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
+function resetForm(){$("productForm").reset();$("productId").value="";$("category").value="";$("active").checked=true;currentPhotos=[];renderExistingPhotos();$("formTitle").textContent="Tambah Produk";if(!$("editor").open)$("editor").showModal()}
+function editProduct(p){resetForm();$("productId").value=p.id;$("name").value=p.name||"";$("price").value=p.price||0;$("category").value=p.category||"";$("description").value=p.description||"";$("sizes").value=(p.sizes||[]).join(", ");$("whatsapp").value=p.whatsapp_url||"";$("instagram").value=p.instagram_url||"";$("tiktok").value=p.tiktok_url||"";$("tokopedia").value=p.tokopedia_url||"";$("active").checked=p.is_active!==false;currentPhotos=Array.isArray(p.images)?[...p.images]:[];renderExistingPhotos();$("formTitle").textContent="Edit Produk"}
+function updateSelectedCount(){$("selectedCount").textContent=selectedProductIds.size+" produk dipilih."}
+function clearSelection(){selectedProductIds.clear();updateSelectedCount();document.querySelectorAll(".pick-product").forEach(box=>box.checked=false);$("selectAllBtn").textContent="Pilih Semua"}
+function refreshCategoryOptions(){
+ const select=$("filterCategory"),current=select.value;
+ const categories=[...new Set(loadedProducts.map(p=>(p.category||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"id"));
+ select.replaceChildren(new Option("Semua kategori",""));
+ categories.forEach(c=>select.add(new Option(c,c)));
+ if(categories.includes(current))select.value=current;
+}
+function applyProductFilters(){
+ const q=$("searchProduct").value.trim().toLocaleLowerCase("id");
+ const cat=$("filterCategory").value,state=$("filterStatus").value,sort=$("sortProducts").value;
+ visibleProducts=loadedProducts.filter(p=>{
+  const haystack=[p.name,p.category,...(p.sizes||[])].join(" ").toLocaleLowerCase("id");
+  return (!q||haystack.includes(q))&&(!cat||(p.category||"")===cat)&&(!state||(state==="active"?p.is_active!==false:p.is_active===false));
+ });
+ visibleProducts.sort((a,b)=>{
+  if(sort==="name-asc")return (a.name||"").localeCompare(b.name||"","id");
+  if(sort==="name-desc")return (b.name||"").localeCompare(a.name||"","id");
+  if(sort==="price-asc")return Number(a.price||0)-Number(b.price||0);
+  if(sort==="price-desc")return Number(b.price||0)-Number(a.price||0);
+  return new Date(b.created_at||0)-new Date(a.created_at||0);
+ });
+ const root=$("productList");root.replaceChildren();
+ $("filterResultCount").textContent="Menampilkan "+visibleProducts.length+" dari "+loadedProducts.length+" produk.";
+ $("productTotalCount").textContent=String(loadedProducts.length);
+ $("productActiveCount").textContent=String(loadedProducts.filter(p=>p.is_active!==false).length);
+ $("dashboardProductStat").textContent=String(loadedProducts.length);
+ if(!visibleProducts.length){const empty=document.createElement("p");empty.className="muted";empty.style.padding="18px 4px";empty.textContent="Tidak ada produk yang cocok dengan filter.";root.append(empty);updateSelectedCount();return}
+ visibleProducts.forEach(p=>{
+  const row=document.createElement("article");row.className="product";
+  const pick=document.createElement("input");pick.type="checkbox";pick.className="pick-product";pick.checked=selectedProductIds.has(String(p.id));pick.setAttribute("aria-label","Pilih "+(p.name||"produk"));
+  pick.onchange=()=>{if(pick.checked)selectedProductIds.add(String(p.id));else selectedProductIds.delete(String(p.id));updateSelectedCount()};
+  const img=document.createElement("img");img.src=(p.images||[])[0]||"";img.alt=p.name||"Foto produk";img.loading="lazy";img.onerror=()=>{img.style.opacity=".35";img.alt="Foto produk tidak tersedia"};
+  const info=document.createElement("div");info.className="product-info";
+  const title=document.createElement("strong");title.textContent=p.name||"Produk tanpa nama";
+  const price=document.createElement("div");price.className="product-price";price.textContent=rupiah(p.price);
+  const meta=document.createElement("div");meta.className="product-meta";
+  const category=document.createElement("span");category.className="product-category";category.textContent=p.category||"Tanpa kategori";
+  const size=document.createElement("small");size.textContent=(p.sizes||[]).join(", ")||"Ukuran belum diatur";
+  const stateBadge=document.createElement("span");stateBadge.className="product-status "+(p.is_active!==false?"active":"inactive");stateBadge.textContent=p.is_active!==false?"● Tampil":"● Disembunyikan";
+  meta.append(category,size,stateBadge);info.append(title,price,meta);
+  const actions=document.createElement("div");actions.className="product-actions";
+  const edit=document.createElement("button");edit.type="button";edit.className="icon-btn";edit.textContent="✎";edit.title="Edit produk";edit.setAttribute("aria-label","Edit "+(p.name||"produk"));edit.onclick=()=>editProduct(p);
+  const del=document.createElement("button");del.type="button";del.className="icon-btn delete";del.textContent="⌫";del.title="Hapus produk";del.setAttribute("aria-label","Hapus "+(p.name||"produk"));del.onclick=()=>deleteProduct(p);
+  actions.append(edit,del);row.append(pick,img,info,actions);root.append(row);
+ });
+ updateSelectedCount();
+}
+async function loadList(){
+ const root=$("productList");root.innerHTML='<p class="muted">Memuat produk...</p>';
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){root.textContent="Gagal memuat produk: "+error.message;return}
+ loadedProducts=data||[];
+ refreshCategoryOptions();applyProductFilters();
+}
+
+async function uploadPhotos(files){const urls=[];for(const file of files){if(!file.type.startsWith("image/"))throw new Error("Pilih file gambar saja.");if(file.size>8*1024*1024)throw new Error("Ukuran setiap foto maksimal 8 MB.");const clean=file.name.toLowerCase().replace(/[^a-z0-9._-]+/g,"-");const path=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"-"+clean;const {error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false});if(error)throw error;const {data}=db.storage.from(BUCKET).getPublicUrl(path);urls.push(data.publicUrl)}return urls}
+$("productForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("saveBtn");btn.disabled=true;btn.textContent="Menyimpan...";hideStatus("mainStatus");try{const files=[...$("photos").files];const newPhotos=files.length?await uploadPhotos(files):[];const payload={name:$("name").value.trim(),price:Number($("price").value),category:$("category").value.trim()||null,description:$("description").value.trim(),sizes:$("sizes").value.split(",").map(x=>x.trim()).filter(Boolean),images:[...currentPhotos,...newPhotos],whatsapp_url:safeUrl($("whatsapp").value.trim()),instagram_url:safeUrl($("instagram").value.trim()),tiktok_url:safeUrl($("tiktok").value.trim()),tokopedia_url:safeUrl($("tokopedia").value.trim()),is_active:$("active").checked,updated_at:new Date().toISOString()};const id=$("productId").value;const result=id?await db.from("products").update(payload).eq("id",id):await db.from("products").insert(payload);if(result.error)throw result.error;status("mainStatus",id?"Produk berhasil diperbarui.":"Produk berhasil ditambahkan.");$("editor").close();await loadList()}catch(err){status("mainStatus","Gagal menyimpan: "+(err.message||String(err)),"error")}finally{btn.disabled=false;btn.textContent="Simpan Produk"}});
+$("selectAllBtn").onclick=()=>{if(visibleProducts.length&&visibleProducts.every(p=>selectedProductIds.has(String(p.id)))){visibleProducts.forEach(p=>selectedProductIds.delete(String(p.id)));document.querySelectorAll(".pick-product").forEach(box=>box.checked=false)}else{visibleProducts.forEach(p=>selectedProductIds.add(String(p.id)));document.querySelectorAll(".pick-product").forEach(box=>box.checked=true)}updateSelectedCount()};
+$("clearSelectionBtn").onclick=clearSelection;
+$("bulkSaveBtn").onclick=async()=>{
+ const ids=[...selectedProductIds];
+ if(!ids.length){status("bulkStatus","Pilih minimal satu produk terlebih dahulu.","error");return}
+ const payload={updated_at:new Date().toISOString()};
+ const priceText=$("bulkPrice").value.trim();
+ const categoryText=$("bulkCategory").value.trim();
+ if(priceText!==""){const price=Number(priceText);if(!Number.isFinite(price)||price<0){status("bulkStatus","Harga harus berupa angka 0 atau lebih.","error");return}payload.price=price}
+ if(categoryText!=="")payload.category=categoryText;
+ if(!("price" in payload)&&!("category" in payload)){status("bulkStatus","Isi harga baru dan/atau kategori baru terlebih dahulu.","error");return}
+ if(!confirm("Terapkan perubahan ke "+ids.length+" produk yang dipilih?"))return;
+ const btn=$("bulkSaveBtn");btn.disabled=true;btn.textContent="Menyimpan...";
+ try{
+  const {error}=await db.from("products").update(payload).in("id",ids);
+  if(error)throw error;
+  status("bulkStatus","Berhasil memperbarui "+ids.length+" produk. Harga/kategori lain tetap tidak berubah.");
+  $("bulkPrice").value="";$("bulkCategory").value="";clearSelection();await loadList();
+ }catch(err){status("bulkStatus","Gagal menyimpan: "+(err.message||String(err)),"error")}
+ finally{btn.disabled=false;btn.textContent="Simpan Perubahan Terpilih"}
+};
+async function deleteProduct(p){if(!confirm('Hapus produk "'+p.name+'"? Tindakan ini tidak dapat dibatalkan.'))return;const {error}=await db.from("products").delete().eq("id",p.id);if(error){status("mainStatus","Gagal menghapus: "+error.message,"error");return}status("mainStatus","Produk berhasil dihapus.");await loadList()}
+let firebaseMessaging=null;
+let foregroundMessageListenerReady=false;
+let pushSetupRunning=false;
+
+function initFirebaseMessaging(){
+ if(!window.firebase)throw new Error("Firebase SDK belum berhasil dimuat. Periksa koneksi internet.");
+ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+ firebaseMessaging=firebase.messaging();
+ return firebaseMessaging;
+}
+
+async function setupAdminPush(askPermission=false){
+ if(pushSetupRunning)return;
+ pushSetupRunning=true;
+ const btn=$("enablePushBtn");
+ if(btn){btn.disabled=true;btn.textContent="Mengaktifkan...";}
+ try{
+  if(!( "Notification" in window))throw new Error("Browser ini tidak mendukung notifikasi.");
+  if(!window.isSecureContext)throw new Error("Notifikasi membutuhkan HTTPS. Buka website ST.FASHION melalui GitHub Pages.");
+  if(!( "serviceWorker" in navigator))throw new Error("Browser ini tidak mendukung Service Worker.");
+
+  let permission=Notification.permission;
+  if(permission==="default" && askPermission){
+   permission=await Notification.requestPermission();
+  }
+  if(permission!=="granted"){
+   if(permission==="denied")throw new Error("Izin notifikasi diblokir. Ubah izin situs ST.FASHION menjadi Izinkan di pengaturan Chrome.");
+   if(btn)btn.textContent="Aktifkan Notifikasi HP";
+   $("pushStatus").textContent="Tekan Aktifkan Notifikasi HP lalu pilih Izinkan.";
+   return;
+  }
+
+  const registration=await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+  await navigator.serviceWorker.ready;
+  const messaging=initFirebaseMessaging();
+  const token=await messaging.getToken({vapidKey:FCM_VAPID_PUBLIC_KEY,serviceWorkerRegistration:registration});
+  if(!token)throw new Error("Token perangkat belum berhasil dibuat. Muat ulang halaman lalu coba lagi.");
+
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError)throw userError;
+  if(!user)throw new Error("Sesi admin berakhir. Silakan login kembali.");
+
+  const {error}=await db.from("admin_push_tokens").upsert(
+   {user_id:user.id,token,updated_at:new Date().toISOString()},
+   {onConflict:"token"}
+  );
+  if(error)throw error;
+
+  if(!foregroundMessageListenerReady && messaging.onMessage){
+   messaging.onMessage(async payload=>{
+    const title=payload.notification?.title||payload.data?.title||"Pesan baru ST.FASHION";
+    const body=payload.notification?.body||payload.data?.body||"Ada pesan baru dari pelanggan.";
+    try{
+     if(Notification.permission==="granted")new Notification(title,{body,icon:"./icon-192.png"});
+    }catch(e){console.warn("Foreground notification:",e);}
+    await loadChatInbox();
+    if(activeChatId)await loadChatMessages(activeChatId);
+   });
+   foregroundMessageListenerReady=true;
+  }
+
+  $("pushStatus").textContent="Token notifikasi perangkat berhasil disimpan. Notifikasi latar belakang tetap memerlukan pengirim FCM di server.";
+  if(btn)btn.textContent="Notifikasi Terdaftar";
+ }catch(err){
+  $("pushStatus").textContent="Notifikasi belum aktif: "+(err.message||String(err));
+  if(btn)btn.textContent="Coba Aktifkan Lagi";
+  console.error("Admin push setup error:",err);
+ }finally{
+  if(btn)btn.disabled=false;
+  pushSetupRunning=false;
+ }
+}
+
+async function enableAdminPush(){
+ await setupAdminPush(true);
+}
+$("enablePushBtn").addEventListener("click",enableAdminPush);
+
+async function showDashboard(session){
+ if(!session)return;
+ const email=session.user.email||"";
+ if(email.toLowerCase()!==ADMIN_EMAIL){
+  await db.auth.signOut();
+  status("loginStatus","Akun ini tidak diizinkan menjadi admin.","error");
+  return;
+ }
+ $("loginPanel").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("logoutBtn").classList.remove("hidden");
+ $("adminEmailLabel").textContent=email;
+ setAdminTab("products");
+ await loadList();
+ await loadChatInbox();
+ startChatRealtime();
+ // Jika izin sudah pernah diberikan, daftarkan token lagi tanpa meminta izin ulang.
+ if("Notification" in window && Notification.permission==="granted"){
+  await setupAdminPush(false);
+ }
+}
+$("loginBtn").onclick=async()=>{hideStatus("loginStatus");const btn=$("loginBtn");btn.disabled=true;try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;await showDashboard(data.session)}catch(err){status("loginStatus","Login gagal: "+err.message,"error")}finally{btn.disabled=false}};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();location.reload()};
+$("searchProduct").addEventListener("input",applyProductFilters);
+$("filterCategory").addEventListener("change",applyProductFilters);
+$("filterStatus").addEventListener("change",applyProductFilters);
+$("sortProducts").addEventListener("change",applyProductFilters);
+$("resetFiltersBtn").onclick=()=>{$("searchProduct").value="";$("filterCategory").value="";$("filterStatus").value="";$("sortProducts").value="newest";applyProductFilters()};
+$("newBtn").onclick=resetForm;$("cancelBtn").onclick=()=>$("editor").close();$("closeEditorBtn").onclick=()=>$("editor").close();$("refreshBtn").onclick=loadList;
+$("editor").addEventListener("click",e=>{if(e.target===$("editor"))$("editor").close()});
+function setAdminTab(tab){const showProducts=tab==="products";$("productsView").classList.toggle("hidden",!showProducts);$("liveChatAdmin").classList.toggle("hidden",showProducts);$("tabProducts").classList.toggle("active",showProducts);$("tabChat").classList.toggle("active",!showProducts)}
+$("tabProducts").addEventListener("click",()=>setAdminTab("products"));$("tabChat").addEventListener("click",()=>setAdminTab("chat"));
+
+let activeChatId=null,chatRealtime=null,chatUnreadTotal=0;
+let loadedConversations=[],chatUnreadByConversation={},activeChatFilter="all";
+const chatTime=v=>{try{return new Date(v).toLocaleString("id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+function getConversationSource(c){
+ const raw=String(c.source||c.platform||c.channel||c.origin||"web").toLowerCase();
+ if(raw.includes("tiktok"))return "tiktok";
+ if(raw.includes("tokopedia"))return "tokopedia";
+ if(raw.includes("instagram")||raw==="ig")return "instagram";
+ return "web";
+}
+function sourceLabel(source){return source==="tiktok"?"TikTok":source==="tokopedia"?"Tokopedia":source==="instagram"?"Instagram":"Web";}
+function renderChatInbox(){
+ const root=$("chatInbox");root.replaceChildren();
+ const q=$("chatSearch").value.trim().toLocaleLowerCase("id");
+ const filtered=loadedConversations.filter(c=>{
+  const source=getConversationSource(c);
+  const matchesSource=activeChatFilter==="all"||source===activeChatFilter;
+  const text=[c.visitor_name,c.visitor_contact,c.last_message,c.last_message_preview].filter(Boolean).join(" ").toLocaleLowerCase("id");
+  return matchesSource&&(!q||text.includes(q));
+ });
+ if(!filtered.length){const empty=document.createElement("p");empty.className="muted";empty.style.padding="16px";empty.textContent=q?"Tidak ada percakapan yang cocok dengan pencarian.":activeChatFilter==="all"?"Belum ada pesan pelanggan.":"Belum ada percakapan dari "+sourceLabel(activeChatFilter)+" pada sumber data ini.";root.append(empty);return;}
+ filtered.forEach(c=>{
+  const source=getConversationSource(c),unread=chatUnreadByConversation[c.id]||0;
+  const item=document.createElement("button");item.type="button";item.className="chat-inbox-item"+(c.id===activeChatId?" active":"");
+  const avatar=document.createElement("span");avatar.className="chat-avatar";avatar.textContent=(c.visitor_name||"P").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+  const dot=document.createElement("i");dot.className="platform-dot "+source;avatar.append(dot);
+  const person=document.createElement("span");person.className="chat-person"+(unread?" unread":"");
+  const name=document.createElement("strong");name.textContent=(c.visitor_name||"Pelanggan")+(c.status==="closed"?" (ditutup)":"");
+  const contact=document.createElement("small");contact.textContent=c.visitor_contact||"Tanpa kontak";
+  const label=document.createElement("span");label.className="chat-platform-label "+source;label.textContent=sourceLabel(source);
+  person.append(name,contact,label);
+  const side=document.createElement("span");side.className="chat-item-side";
+  const time=document.createElement("small");time.className="chat-item-time";time.textContent=chatTime(c.last_message_at);
+  side.append(time);
+  if(unread){const count=document.createElement("span");count.className="chat-unread-count";count.textContent=String(unread);side.append(count)}
+  item.append(avatar,person,side);item.onclick=()=>openChatConversation(c);root.append(item);
+ });
+}
+async function loadChatInbox(){
+ const root=$("chatInbox");root.innerHTML='<p class="muted" style="padding:14px">Memuat percakapan...</p>';
+ const {data,error}=await db.from("chat_conversations").select("*").order("last_message_at",{ascending:false});
+ if(error){root.textContent="Gagal memuat chat: "+error.message;return}
+ loadedConversations=data||[];chatUnreadByConversation={};
+ const unreadRows=await db.from("chat_messages").select("conversation_id").eq("sender_role","visitor").is("read_at",null);
+ if(!unreadRows.error){(unreadRows.data||[]).forEach(row=>{chatUnreadByConversation[row.conversation_id]=(chatUnreadByConversation[row.conversation_id]||0)+1})}
+ const {count}=await db.from("chat_messages").select("id",{count:"exact",head:true}).eq("sender_role","visitor").is("read_at",null);
+ chatUnreadTotal=count||0;
+ $("chatUnreadBadge").textContent=String(chatUnreadTotal);$("tabChatBadge").textContent=String(chatUnreadTotal);$("dashboardUnreadStat").textContent=String(chatUnreadTotal);
+ renderChatInbox();
+}
+async function openChatConversation(c){
+ activeChatId=c.id;$("chatThreadTitle").textContent=c.visitor_name+(c.visitor_contact?" · "+c.visitor_contact:"");
+ $("chatReplyText").disabled=c.status==="closed";$("chatReplyBtn").disabled=c.status==="closed";$("quickReplyBtn").disabled=c.status==="closed";
+ await loadChatMessages(c.id);await db.from("chat_messages").update({read_at:new Date().toISOString()}).eq("conversation_id",c.id).eq("sender_role","visitor").is("read_at",null);
+ await loadChatInbox();
+}
+async function loadChatMessages(id){
+ const root=$("chatThreadMessages");
+ const {data,error}=await db.from("chat_messages").select("*").eq("conversation_id",id).order("created_at",{ascending:true});
+ if(error){root.textContent="Gagal memuat pesan: "+error.message;return}
+ root.replaceChildren();
+ (data||[]).forEach(m=>{
+  const d=document.createElement("div");d.className="chat-admin-msg "+(m.sender_role==="admin"?"admin":"visitor");
+  const body=document.createElement("div");body.textContent=m.message;
+  const time=document.createElement("small");time.textContent=(m.sender_role==="admin"?"Admin · ":"Pelanggan · ")+chatTime(m.created_at);
+  d.append(body,time);root.append(d);
+ });
+ if(!data||!data.length)root.textContent="Belum ada pesan.";
+ root.scrollTop=root.scrollHeight;
+}
+const QUICK_REPLY_STORAGE_KEY="stfashion_admin_quick_replies_v1";
+const DEFAULT_QUICK_REPLIES=[
+ "Halo Kak, terima kasih sudah menghubungi ST.FASHION 😊",
+ "Baik, Kak. Kami bantu periksa terlebih dahulu ya.",
+ "Terima kasih sudah berbelanja di ST.FASHION 😊"
+];
+function getQuickReplies(){
+ try{const stored=JSON.parse(localStorage.getItem(QUICK_REPLY_STORAGE_KEY)||"null");if(Array.isArray(stored))return stored.filter(x=>typeof x==="string"&&x.trim());}
+ catch(e){console.warn("Quick reply lokal tidak dapat dibaca:",e)}
+ localStorage.setItem(QUICK_REPLY_STORAGE_KEY,JSON.stringify(DEFAULT_QUICK_REPLIES));return [...DEFAULT_QUICK_REPLIES];
+}
+function saveQuickReplies(items){localStorage.setItem(QUICK_REPLY_STORAGE_KEY,JSON.stringify(items));renderQuickReplies()}
+function renderQuickReplies(){
+ const root=$("quickReplyList");root.replaceChildren();const items=getQuickReplies();
+ if(!items.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Belum ada template. Tambahkan template balasan.";root.append(empty);return}
+ items.forEach((text,index)=>{
+  const row=document.createElement("div");row.className="quick-reply-item";
+  const use=document.createElement("button");use.type="button";use.className="quick-reply-use";use.textContent=text;use.title="Gunakan template ini";use.onclick=()=>{$("chatReplyText").value=text;$("chatReplyText").focus();$("quickReplyPanel").classList.add("hidden")};
+  const edit=document.createElement("button");edit.type="button";edit.className="quick-reply-small";edit.textContent="Edit";edit.onclick=()=>{const updated=prompt("Ubah template balasan:",text);if(updated===null)return;if(!updated.trim()){alert("Template tidak boleh kosong.");return}const next=getQuickReplies();next[index]=updated.trim();saveQuickReplies(next)};
+  const del=document.createElement("button");del.type="button";del.className="quick-reply-small delete";del.textContent="Hapus";del.onclick=()=>{if(!confirm("Hapus template balasan ini dari penyimpanan browser?"))return;const next=getQuickReplies();next.splice(index,1);saveQuickReplies(next)};
+  row.append(use,edit,del);root.append(row);
+ });
+}
+$("quickReplyBtn").addEventListener("click",()=>{const panel=$("quickReplyPanel");panel.classList.toggle("hidden");if(!panel.classList.contains("hidden"))renderQuickReplies()});
+$("manageQuickReplies").addEventListener("click",()=>{const value=prompt("Masukkan template balasan baru:");if(value===null)return;if(!value.trim()){alert("Template tidak boleh kosong.");return}const next=getQuickReplies();next.push(value.trim());saveQuickReplies(next)});
+$("chatSearch").addEventListener("input",renderChatInbox);
+$("chatFilterChips").addEventListener("click",e=>{const button=e.target.closest("[data-chat-filter]");if(!button)return;activeChatFilter=button.dataset.chatFilter;document.querySelectorAll("[data-chat-filter]").forEach(chip=>chip.classList.toggle("active",chip===button));renderChatInbox()});
+
+$("chatReplyForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!activeChatId)return;
+ const message=$("chatReplyText").value.trim();if(!message)return;
+ const btn=$("chatReplyBtn");btn.disabled=true;
+ try{
+  const {error}=await db.from("chat_messages").insert({conversation_id:activeChatId,sender_role:"admin",message});
+  if(error)throw error;
+  await db.from("chat_conversations").update({last_message_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",activeChatId);
+  $("chatReplyText").value="";await loadChatMessages(activeChatId);await loadChatInbox();
+  $("chatAdminStatus").classList.add("hidden");
+ }catch(err){status("chatAdminStatus","Gagal mengirim balasan: "+err.message,"error")}
+ finally{btn.disabled=false}
+});
+$("chatRefreshBtn").onclick=loadChatInbox;
+function startChatRealtime(){
+ if(chatRealtime)return;
+ chatRealtime=db.channel("stfashion-admin-livechat")
+ .on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},async payload=>{
+  if(payload.new.sender_role==="visitor"){
+   await loadChatInbox();
+   if(activeChatId===payload.new.conversation_id)await loadChatMessages(activeChatId);
+  }else if(activeChatId===payload.new.conversation_id){await loadChatMessages(activeChatId)}
+ })
+ .subscribe();
+}
+
+(async()=>{const {data}=await db.auth.getSession();if(data.session)await showDashboard(data.session)})();
+</script></body></html>
