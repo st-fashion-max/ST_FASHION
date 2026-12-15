@@ -91,6 +91,54 @@ nav a:hover{color:var(--gold)}
 .product-category{font-size:8px;letter-spacing:1.7px;color:#98721f;text-transform:uppercase;font-weight:900}
 .product-name{font-size:12px;font-weight:800;margin:8px 0 7px;line-height:1.4;color:#28251f}
 .product-price{font-size:13px;color:#8d681b;font-weight:900}
+  /* ST.FASHION PRE-ORDER INFORMATION */
+.po-card{
+  margin-top:10px;
+  padding:9px 10px;
+  background:#f4efe4;
+  border:1px solid #dfd1b3;
+  color:#73551a;
+}
+.po-card-label{
+  display:inline-block;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.2px;
+  padding:4px 7px;
+  background:#b58a2b;
+  color:#fff;
+  margin-bottom:6px;
+}
+.po-card-time{
+  font-size:10px;
+  font-weight:800;
+  line-height:1.5;
+}
+.po-card-desc{
+  font-size:9px;
+  color:#777166;
+  line-height:1.5;
+  margin-top:3px;
+}
+.po-detail{
+  margin:18px 0;
+  padding:15px;
+  background:#f4efe4;
+  border:1px solid #dfd1b3;
+  color:#73551a;
+}
+.po-detail strong{
+  display:block;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:7px;
+}
+.po-detail p{
+  margin:0;
+  font-size:11px;
+  line-height:1.8;
+  color:#6d6557;
+}
 .card-add{width:100%;margin-top:13px;background:#f5efdf;color:#765817;border:1px solid #d4c49b;padding:11px 8px;font-size:8px;letter-spacing:1.2px;font-weight:900}
 .card-add:hover{background:var(--gold);color:#fff}
 .marketplace-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
@@ -230,7 +278,16 @@ nav a:hover{color:var(--gold)}
 <section class="page" id="page-detail"><div class="detail-layout">
  <div class="detail-photo"><div class="detail-gallery" id="detailGallery"><img id="detailImage" src="" alt="Product image"></div></div>
  <div class="detail-copy"><a class="back-link" href="#" onclick="showPage('home');return false">← BACK TO SHOP</a><div class="detail-category" id="detailCategory"></div><h1 id="detailName"></h1><div class="detail-price" id="detailPrice"></div><div class="detail-description" id="detailDescription"></div>
- <span class="option-label">SELECT SIZE</span><div class="size-options" id="sizeOptions"></div>
+<div class="po-detail">
+  <strong>📦 PRE-ORDER • IMPORT COLLECTION</strong>
+  <p>
+    Seluruh produk ST.FASHION merupakan barang impor
+    dengan sistem Pre-Order (PO).
+    Estimasi kedatangan barang adalah 7–14 hari.
+    Waktu pengiriman kurir dihitung terpisah.
+  </p>
+</div>
+   <span class="option-label">SELECT SIZE</span><div class="size-options" id="sizeOptions"></div>
  <span class="option-label">QUANTITY</span><div class="quantity"><button onclick="changeDetailQty(-1)">−</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div>
  <div class="detail-actions"><button class="gold-btn" onclick="addDetailToCart()">ADD TO BAG</button><button class="outline-btn" onclick="buyDetailNow()">BUY NOW</button></div>
  <p class="detail-note">Need help with sizing or availability? Contact ST.FASHION through WhatsApp after adding your item to the bag.</p>
@@ -550,13 +607,22 @@ function renderProducts(){
   const cat=document.createElement("div");cat.className="product-category";cat.textContent=product.category||"ST.FASHION";
   const name=document.createElement("div");name.className="product-name";name.textContent=product.name||"ST.FASHION Product";
   const price=document.createElement("div");price.className="product-price";price.textContent=rupiah(product.price);
+  const preorder=document.createElement("div");
+preorder.className="po-card";
+preorder.innerHTML=`
+  <div class="po-card-label">PRE-ORDER</div>
+  <div class="po-card-time">◷ Estimasi 7–14 Hari</div>
+  <div class="po-card-desc">
+    Produk impor • Dipesan terlebih dahulu
+  </div>
+  `; 
   const add= document.createElement("button");add.type="button";add.className="card-add";add.textContent="ADD TO BAG";add.onclick=()=>{const sizes=Array.isArray(product.sizes)?product.sizes:[];if(sizes.length){openDetail(product);toast("Pilih ukuran terlebih dahulu, lalu tekan ADD TO BAG")}else addToCart(product,"",1)};
   const market=document.createElement("div");market.className="marketplace-actions";
   const tiktok=document.createElement("button");tiktok.type="button";tiktok.className="marketplace-btn tiktok";tiktok.textContent="BELI VIA TIKTOK";tiktok.onclick=()=>buyOnMarketplace(product,"tiktok");
   const tokopedia=document.createElement("button");tokopedia.type="button";tokopedia.className="marketplace-btn tokopedia";tokopedia.textContent="BELI VIA TOKOPEDIA";tokopedia.onclick=()=>buyOnMarketplace(product,"tokopedia");
   const instagram=document.createElement("button");instagram.type="button";instagram.className="marketplace-btn instagram";instagram.textContent="BELI VIA INSTAGRAM";instagram.onclick=()=>{const url=safeProductUrl(product.instagram)||"https://www.instagram.com/ST.FASHION1616/";window.open(url,"_blank","noopener,noreferrer")};
   market.append(tiktok,tokopedia,instagram);
-  info.append(cat,name,price,add,market);card.append(photo,info);root.append(card);
+  info.append(cat,name,price,preorder,add,market);card.append(photo,info);root.append(card);
  });
 }
 function normalizeDatabaseProduct(row){
