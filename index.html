@@ -711,6 +711,21 @@ body::before{
 @media(max-width:650px){
  body::before{opacity:.22;background-size:100% 100%,100% 100%,240px 152px}
 }
+
+/* WATERMARK FIX: render the repeating brand pattern on the actual body background. */
+body{
+ background-color:#f8f8f7 !important;
+ background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='190' viewBox='0 0 300 190'%3E%3Cg transform='rotate(-24 150 95)' fill='%237b7b78' fill-opacity='.13' font-family='Arial,sans-serif' font-size='16' font-weight='700' letter-spacing='2'%3E%3Ctext x='-20' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='135' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='-20' y='132'%3EST.FASHION%3C/text%3E%3Ctext x='135' y='132'%3EST.FASHION%3C/text%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 12% 18%,rgba(205,161,67,.08),transparent 34%),
+  radial-gradient(ellipse at 88% 76%,rgba(25,25,25,.05),transparent 38%);
+ background-repeat:repeat,no-repeat,no-repeat;
+ background-size:300px 190px,100% 100%,100% 100%;
+ background-position:0 0,center,center;
+ background-attachment:fixed,fixed,fixed;
+}
+@media(max-width:650px){body{background-size:240px 152px,100% 100%,100% 100%}}
+
 </style>
 </head>
 <body>
@@ -1293,6 +1308,21 @@ updateCartCount();loadProducts();loadHero();
  #stInstagramLauncher{bottom:130px}
  #stChatPanel{right:10px;bottom:190px;width:calc(100vw - 20px);height:min(520px,70vh,calc(100vh - 208px));height:min(520px,70dvh,calc(100dvh - 208px))}
 }
+
+/* WATERMARK FIX: render the repeating brand pattern on the actual body background. */
+body{
+ background-color:#f8f8f7 !important;
+ background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='190' viewBox='0 0 300 190'%3E%3Cg transform='rotate(-24 150 95)' fill='%237b7b78' fill-opacity='.13' font-family='Arial,sans-serif' font-size='16' font-weight='700' letter-spacing='2'%3E%3Ctext x='-20' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='135' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='-20' y='132'%3EST.FASHION%3C/text%3E%3Ctext x='135' y='132'%3EST.FASHION%3C/text%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 12% 18%,rgba(205,161,67,.08),transparent 34%),
+  radial-gradient(ellipse at 88% 76%,rgba(25,25,25,.05),transparent 38%);
+ background-repeat:repeat,no-repeat,no-repeat;
+ background-size:300px 190px,100% 100%,100% 100%;
+ background-position:0 0,center,center;
+ background-attachment:fixed,fixed,fixed;
+}
+@media(max-width:650px){body{background-size:240px 152px,100% 100%,100% 100%}}
+
 </style>
 <a id="stInstagramLauncher" href="https://ig.me/m/ST.FASHION1616" target="_blank" rel="noopener noreferrer" aria-label="Kirim DM Instagram ST.FASHION" title="Kirim DM Instagram ST.FASHION">
  <span class="st-contact-label">Instagram</span>
