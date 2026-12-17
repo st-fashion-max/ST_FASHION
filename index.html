@@ -698,8 +698,8 @@ body::before{
   inset:0;
   z-index:0;
   pointer-events:none;
-  opacity:.58;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='178' viewBox='0 0 280 178'%3E%3Cg transform='rotate(-24 140 89)' fill='%237b756b' fill-opacity='.38' font-family='Arial,sans-serif' font-size='15' font-weight='700' letter-spacing='1.5'%3E%3Ctext x='-20' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='128' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='-20' y='126'%3EST.FASHION%3C/text%3E%3Ctext x='128' y='126'%3EST.FASHION%3C/text%3E%3C/g%3E%3C/svg%3E");
+  opacity:.82;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='178' viewBox='0 0 280 178'%3E%3Cg transform='rotate(-24 140 89)' fill='%23716b63' fill-opacity='.54' font-family='Arial,sans-serif' font-size='15' font-weight='800' letter-spacing='1.5'%3E%3Ctext x='-20' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='128' y='42'%3EST.FASHION%3C/text%3E%3Ctext x='-20' y='126'%3EST.FASHION%3C/text%3E%3Ctext x='128' y='126'%3EST.FASHION%3C/text%3E%3C/g%3E%3C/svg%3E");
   background-repeat:repeat;
   background-size:280px 178px;
   background-position:center;
@@ -715,9 +715,70 @@ header{z-index:30}
 #shop .product-info{background:transparent}
 #shop #categoryFilters{background:rgba(255,255,255,.78)}
 @media(max-width:650px){
-  body::before{background-size:230px 146px;opacity:.52}
+  body::before{background-size:230px 146px;opacity:.75}
   #shop .product-card{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(248,248,248,.70))}
 }
+
+/* ST.FASHION: compact banner, translucent catalogue, sticky campaign and simpler checkout. */
+#shop{
+ background:linear-gradient(145deg,rgba(255,255,255,.39),rgba(243,243,243,.28) 51%,rgba(255,255,255,.48));
+ border-color:#ffffff80;
+}
+.hero{
+ height:clamp(210px,23vw,300px);
+ min-height:0;
+ background-size:cover;
+ background-position:center center;
+ background-repeat:no-repeat;
+}
+.hero-content{height:100%;min-height:0;padding:clamp(19px,3.1vw,38px)}
+.hero h1{font-size:clamp(34px,4.3vw,60px)}
+@media(min-width:901px){
+ /* Keep the category menu and the campaign together while the product grid scrolls. */
+ #shop .shop-sidebar{
+  position:sticky;top:78px;align-self:start;
+  max-height:calc(100vh - 92px);
+  max-height:calc(100dvh - 92px);
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+  overscroll-behavior-y:contain;gap:16px;padding:1px 1px 5px;
+ }
+ #shop #categoryFilters{
+  position:static;flex:0 0 auto;max-height:min(43vh,420px);overflow-y:auto;
+ }
+ #shop .luxury-ad{
+  flex:0 0 auto;min-height:180px;aspect-ratio:2/3;
+  max-height:clamp(180px,calc(57vh - 120px),360px);
+  background-position:center top;
+ }
+}
+@media(max-width:900px){
+ .hero{height:clamp(205px,32vw,260px);min-height:0}
+ .hero-content{padding:22px;gap:6px 18px}
+ .hero h1{font-size:clamp(31px,5.2vw,49px)}
+}
+@media(max-width:650px){
+ .hero{height:clamp(190px,52vw,225px);min-height:0}
+ .hero-content{padding:15px;gap:5px}
+ .hero h1{font-size:clamp(25px,7vw,35px);line-height:1.02}
+ .hero p{font-size:10px;line-height:1.3}
+ .hero .gold-btn{min-height:31px;padding:7px 11px;margin-top:2px}
+}
+.checkout-simple-actions{display:grid;gap:9px;margin:9px 0 0;padding:0;border:0}
+.checkout-simple-actions #checkoutProductLinks{display:grid;gap:9px;margin:0;padding:0}
+.checkout-simple-actions .checkout-platform-button{width:100%;min-height:44px;margin:0;text-align:center}
+.checkout-marketplace-dialog{
+ position:fixed;inset:0;margin:auto;width:min(500px,calc(100% - 28px));max-height:80vh;
+ padding:20px;border:1px solid #ddd;border-radius:16px;background:#fff;color:#111;
+ box-shadow:0 12px 40px #0004;overflow-y:auto;z-index:10002;
+}
+.checkout-marketplace-dialog::backdrop{background:#0008}
+.checkout-marketplace-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.checkout-marketplace-head h3{font-size:15px;margin:0}
+.checkout-marketplace-head button{width:32px;height:32px;border:0;border-radius:50%;font-size:20px;background:#f0f0f0;color:#111}
+#checkoutMarketplaceItems{display:grid;gap:8px}
+#checkoutMarketplaceItems a,#checkoutMarketplaceItems span{display:block;padding:12px 14px;border-radius:9px;font-size:12px;line-height:1.4}
+#checkoutMarketplaceItems a{background:#111;color:#fff}
+#checkoutMarketplaceItems span{background:#eee;color:#666}
 
 </style>
 </head>
@@ -783,17 +844,20 @@ header{z-index:30}
  <label class="field"><span>Delivery address *</span><textarea id="buyerAddress" required placeholder="Street, house number, district, city, postal code"></textarea></label>
  <label class="field"><span>Notes (optional)</span><textarea id="buyerNotes" placeholder="Additional notes for your order"></textarea></label>
  <button class="gold-btn" type="submit" style="width:100%">CHECKOUT VIA WHATSAPP</button>
- <div class="checkout-options">
-  <h3>OR SHOP VIA YOUR FAVORITE PLATFORM</h3>
-  <p>Tombol TikTok dan Tokopedia pada setiap produk di halaman Home akan membuka halaman produk masing-masing. Isi tautan masing-masing produk melalui aplikasi admin ST.FASHION agar tombol dapat digunakan.</p>
-  <div id="checkoutProductLinks" class="checkout-product-links"></div>
-  <div class="checkout-option-links">
-   <a href="https://www.instagram.com/ST.FASHION1616/" target="_blank" rel="noopener">INSTAGRAM ST.FASHION</a>
+  <div class="checkout-options checkout-simple-actions">
+   <div id="checkoutProductLinks"></div>
+   <a class="gold-btn checkout-platform-button" href="https://www.instagram.com/ST.FASHION1616/" target="_blank" rel="noopener noreferrer">CHECKOUT VIA INSTAGRAM</a>
   </div>
- </div>
  </form><aside class="summary" id="checkoutSummary"></aside></div>
 </div></section>
 </main>
+<dialog id="checkoutMarketplaceDialog" class="checkout-marketplace-dialog" aria-labelledby="checkoutMarketplaceTitle">
+ <div class="checkout-marketplace-head">
+  <h3 id="checkoutMarketplaceTitle">Pilih produk</h3>
+  <button type="button" aria-label="Tutup" onclick="this.closest('dialog').close()">×</button>
+ </div>
+ <div id="checkoutMarketplaceItems"></div>
+</dialog>
 
 <footer class="footer" id="footer"><div><div class="footer-brand">ST<span>.</span>FASHION</div><p>Men's fashion • Everyday essentials<br>© 2026 ST.FASHION. All rights reserved.</p></div><div class="footer-links"><a href="https://wa.me/6282150349977" target="_blank" rel="noopener">WHATSAPP</a><a href="https://www.instagram.com/ST.FASHION1616/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://tk.tokopedia.com/ZSsrX8xrp/" target="_blank" rel="noopener">TIKTOK SHOP</a><a href="https://tk.tokopedia.com/ZSsrX8xrp/" target="_blank" rel="noopener">TOKOPEDIA</a></div></footer>
 
@@ -832,7 +896,7 @@ const FALLBACK_TIKTOK="https://tk.tokopedia.com/ZSsrX8xrp/";
 const FALLBACK_TOKOPEDIA="https://tk.tokopedia.com/ZSsrX8xrp/";
 let products=[];
 let activeCategoryFilter="all";
-const CATEGORY_ROTATION_MS=10000;
+const CATEGORY_ROTATION_MS=15000;
 let categoryRotationTimer=null;
 let categoryPointerOver=false;
 let categoryManualSelection=false;
@@ -955,20 +1019,45 @@ function renderCheckoutProductLinks(){
  const root=byId("checkoutProductLinks");
  if(!root)return;
  root.replaceChildren();
- if(!cart.length){const note=document.createElement("p");note.textContent="Keranjang masih kosong.";root.append(note);return}
- cart.forEach(item=>{
-  const product=item.product||{};
-  const row=document.createElement("div");row.className="checkout-product-row";
-  const title=document.createElement("strong");title.textContent=(product.name||"Produk ST.FASHION")+" × "+item.qty;
-  row.append(title);
-  const actions=document.createElement("div");actions.className="checkout-product-actions";
-  [{label:"BELI DI TIKTOK",field:"tiktok"},{label:"BELI DI TOKOPEDIA",field:"tokopedia"}].forEach(platform=>{
-   const url=safeProductUrl(product[platform.field]);
-   if(url){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=platform.label;actions.append(link)}
-   else{const missing=document.createElement("span");missing.textContent=platform.label+" — LINK BELUM DIISI";actions.append(missing)}
-  });
-  row.append(actions);root.append(row);
+ [{label:"TIKTOK",field:"tiktok"},{label:"TOKOPEDIA",field:"tokopedia"}].forEach(platform=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="gold-btn checkout-platform-button";
+  button.textContent="CHECKOUT VIA "+platform.label;
+  button.onclick=()=>openCheckoutMarketplace(platform.field,platform.label);
+  root.append(button);
  });
+}
+function openCheckoutMarketplace(field,label){
+ if(!cart.length){toast("Keranjang masih kosong.");return}
+ const items=cart.map(item=>({
+  name:(item.product.name||"Produk ST.FASHION")+(item.size?" · "+item.size:"")+" × "+item.qty,
+  url:safeProductUrl(item.product[field])
+ }));
+ const valid=items.filter(item=>item.url);
+ if(!valid.length){toast("Tautan "+label+" produk ini belum diisi.");return}
+ const uniqueUrls=[...new Set(valid.map(item=>item.url))];
+ if(valid.length===items.length&&uniqueUrls.length===1){
+  window.open(uniqueUrls[0],"_blank","noopener,noreferrer");
+  return;
+ }
+ // Several products may have different marketplace URLs. Ask which product to open
+ // only after the user clicks a platform, keeping the checkout page uncluttered.
+ const dialog=byId("checkoutMarketplaceDialog");
+ const list=byId("checkoutMarketplaceItems");
+ byId("checkoutMarketplaceTitle").textContent="Pilih produk · "+label;
+ list.replaceChildren();
+ items.forEach(item=>{
+  if(item.url){
+   const link=document.createElement("a");
+   link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";
+   link.textContent=item.name;list.append(link);
+  }else{
+   const unavailable=document.createElement("span");
+   unavailable.textContent=item.name+" — Tautan belum diisi";list.append(unavailable);
+  }
+ });
+ if(!dialog.open)dialog.showModal();
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 byId("checkoutForm").addEventListener("submit",event=>{
@@ -1110,7 +1199,7 @@ function canRotateCategories(){
 function restartCategoryRotation(){
  clearTimeout(categoryRotationTimer);
  categoryRotationTimer=null;
- // Each category, including Semua, gets a fresh 10-second timer.
+ // Each category, including Semua, gets a fresh 15-second timer.
  // Hover pauses rotation; manual selection stops it for the rest of this page visit.
  if(!canRotateCategories())return;
  const buttons=[...byId("categoryFilters").querySelectorAll(".category-filter")];
@@ -1149,9 +1238,9 @@ function renderProducts(){
   preorder.innerHTML=`<div class="po-card-time">◷ Estimasi tiba 7-14 hari kerja (Produk impor)</div>`;
   const add= document.createElement("button");add.type="button";add.className="card-add";add.textContent="ADD TO BAG";add.onclick=()=>{const sizes=Array.isArray(product.sizes)?product.sizes:[];if(sizes.length){openDetail(product);toast("Pilih ukuran terlebih dahulu, lalu tekan ADD TO BAG")}else addToCart(product,"",1)};
   const market=document.createElement("div");market.className="marketplace-actions";
-  const tiktok=document.createElement("button");tiktok.type="button";tiktok.className="marketplace-btn tiktok";tiktok.textContent="BELI VIA TIKTOK";tiktok.onclick=()=>buyOnMarketplace(product,"tiktok");
-  const tokopedia=document.createElement("button");tokopedia.type="button";tokopedia.className="marketplace-btn tokopedia";tokopedia.textContent="BELI VIA TOKOPEDIA";tokopedia.onclick=()=>buyOnMarketplace(product,"tokopedia");
-  const instagram=document.createElement("button");instagram.type="button";instagram.className="marketplace-btn instagram";instagram.textContent="BELI VIA INSTAGRAM";instagram.onclick=()=>{const url=safeProductUrl(product.instagram)||"https://www.instagram.com/ST.FASHION1616/";window.open(url,"_blank","noopener,noreferrer")};
+  const tiktok=document.createElement("button");tiktok.type="button";tiktok.className="marketplace-btn tiktok";tiktok.textContent="TIKTOK";tiktok.onclick=()=>buyOnMarketplace(product,"tiktok");
+  const tokopedia=document.createElement("button");tokopedia.type="button";tokopedia.className="marketplace-btn tokopedia";tokopedia.textContent="TOKOPEDIA";tokopedia.onclick=()=>buyOnMarketplace(product,"tokopedia");
+  const instagram=document.createElement("button");instagram.type="button";instagram.className="marketplace-btn instagram";instagram.textContent="INSTAGRAM";instagram.onclick=()=>{const url=safeProductUrl(product.instagram)||"https://www.instagram.com/ST.FASHION1616/";window.open(url,"_blank","noopener,noreferrer")};
   market.append(tiktok,tokopedia,instagram);
   info.append(categoryLine,name,price,preorder,add,market);card.append(photo,info);root.append(card);
  });
@@ -1230,7 +1319,7 @@ categoryFilterList.addEventListener("pointerenter",event=>{
 categoryFilterList.addEventListener("pointerleave",event=>{
  if(event.pointerType==="touch")return;
  categoryPointerOver=false;
- // Resume with a full 10 seconds, unless the visitor chose a category manually.
+ // Resume with a full 15 seconds, unless the visitor chose a category manually.
  restartCategoryRotation();
 });
 updateCartCount();loadProducts();loadHero();
