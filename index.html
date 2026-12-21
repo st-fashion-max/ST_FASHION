@@ -1027,7 +1027,25 @@ function addToCart(product,size,qty){
  const found=cart.find(x=>x.key===key);
  if(found)found.qty+=qty;
  else cart.push({key,product,size:size||"",qty});
- saveCart();toast("Added to your bag");
+ saveCart();
+
+// META PIXEL: ADD TO CART
+if (typeof fbq === "function") {
+    const eventData = {
+        content_name: product.name || "ST.FASHION Product",
+        content_type: "product",
+        currency: "IDR"
+    };
+
+    const price = Number(product.price);
+    if (Number.isFinite(price) && price > 0) {
+        eventData.value = price * qty;
+    }
+
+    fbq("track", "AddToCart", eventData);
+}
+
+toast("Added to your bag");
 }
 function addDetailToCart(){if(!selectedProduct)return;const sizes=Array.isArray(selectedProduct.sizes)?selectedProduct.sizes:[];if(sizes.length&&!selectedSize){toast("Please select a size first");return}addToCart(selectedProduct,selectedSize,detailQty);showPage("cart")}
 function buyDetailNow(){addDetailToCart()}
