@@ -1127,7 +1127,24 @@ byId("checkoutForm").addEventListener("submit",event=>{
  const lines=cart.map((i,n)=>`${n+1}. ${i.product.name} | Size: ${i.size||"-"} | Qty: ${i.qty} | ${rupiah((Number(i.product.price)||0)*i.qty)}`);
  const total=cart.reduce((s,i)=>s+(Number(i.product.price)||0)*i.qty,0);
  const message=`Halo ST.FASHION, saya ingin menyelesaikan pesanan:\n\n${lines.join("\n")}\n\nTotal produk: ${rupiah(total)}\n\nNama: ${name}\nWhatsApp: ${phone}\nAlamat: ${address}\nCatatan: ${notes||"-"}\n\nMohon konfirmasi ongkir, stok, dan total pembayaran. Terima kasih.`;
- window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+
+// META PIXEL - INITIATE CHECKOUT
+if (typeof fbq === "function") {
+    fbq("track", "InitiateCheckout", {
+        value: total,
+        currency: "IDR",
+        num_items: cart.reduce((sum, item) => sum + Number(item.qty || 0), 0)
+    });
+
+    // META PIXEL - LEAD
+    fbq("track", "Lead", {
+        content_name: "ST.FASHION WhatsApp Checkout",
+        value: total,
+        currency: "IDR"
+    });
+}
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank","noopener");
 });
 function safeProductUrl(value){
  const raw=String(value||"").trim();
