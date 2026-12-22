@@ -1054,27 +1054,26 @@ function addToCart(product,size,qty){
  else cart.push({key,product,size:size||"",qty});
  saveCart();
 
+
 // META PIXEL: ADD TO CART
 if (typeof fbq === "function") {
+    const price = Number(product.price);
+    const quantity = Math.max(1, Number(qty) || 1);
+
     const eventData = {
-        content_name: product.name || "ST.FASHION Product",
+        content_ids: [String(product.id)],
         content_type: "product",
+        content_name: product.name || "ST.FASHION Product",
         currency: "IDR"
     };
 
-    const price = Number(product.price);
     if (Number.isFinite(price) && price > 0) {
-        eventData.value = price * qty;
+        eventData.value = price * quantity;
     }
 
-    fbq('track', 'AddToCart', {
-  content_ids: [product.id],
-  content_type: 'product',
-  content_name: product.name,
-  value: product.price,
-  currency: 'IDR'
-});
+    fbq('track', 'AddToCart', eventData);
 }
+
 
 toast("Added to your bag");
 }
