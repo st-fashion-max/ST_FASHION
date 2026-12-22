@@ -1035,6 +1035,16 @@ function openDetail(product){
  if(sizes.length){sizes.forEach((size,i)=>{const b=document.createElement("button");b.className="size-btn";b.textContent=size;b.onclick=()=>{selectedSize=size;wrap.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};wrap.append(b)})}
  else{const span=document.createElement("span");span.style.cssText="color:#aaa;font-size:11px";span.textContent="One size / contact us";wrap.append(span)}
  showPage("detail");
+  // META PIXEL - VIEW CONTENT
+if (typeof fbq === "function") {
+    fbq("track", "ViewContent", {
+        content_ids: [String(product.id)],
+        content_type: "product",
+        content_name: product.name,
+        value: Number(product.price) || 0,
+        currency: "IDR"
+    });
+}
 }
 function changeDetailQty(delta){detailQty=Math.max(1,Math.min(20,detailQty+delta));byId("detailQty").textContent=detailQty}
 function addToCart(product,size,qty){
