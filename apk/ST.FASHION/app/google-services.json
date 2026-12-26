@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "896806428139",
+    "project_id": "st-fashion-cc9f1",
+    "storage_bucket": "st-fashion-cc9f1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:896806428139:android:f48627b9ae0217907acdae",
+        "android_client_info": {
+          "package_name": "com.stfashion.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQLtENSl63YnOhSy5XgOYpLXKCm9FyTiQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

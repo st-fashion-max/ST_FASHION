@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ST.FASHION</string>
+
+    <string name="facebook_app_id">1848487906202570</string>
+
+    <string name="facebook_client_token">271c726f84483c6f1026ac22c821a131</string>
+
+    <string name="fb_login_protocol_scheme">fb1848487906202570</string>
+</resources>

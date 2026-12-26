@@ -1,0 +1,60 @@
+ST.FASHION ADMIN — PRODUCT & PESANAN PATCH
+
+Tujuan:
+- Mengaktifkan menu Kelola Produk pada dashboard Android.
+- Mengganti label "Notifikasi Pesanan" menjadi "Pesanan".
+- Menambahkan halaman daftar dan CRUD produk dari tabel Supabase `products`.
+- Menambahkan halaman riwayat notifikasi seller lokal yang ditangkap Notification Listener.
+
+File di dalam paket:
+1. java/com/stfashion/admin/MainActivity.java
+2. java/com/stfashion/admin/ProductActivity.java
+3. java/com/stfashion/admin/OrdersActivity.java
+4. res/layout/item_dashboard_products.xml
+5. res/layout/item_dashboard_orders.xml
+6. AndroidManifest.xml
+
+Data produk yang digunakan sesuai tabel `products` yang sudah ada:
+id, name, price, description, sizes, images, whatsapp_url, instagram_url,
+tiktok_url, tokopedia_url, is_active, created_at, updated_at, category,
+source_json, sort_order.
+
+Fungsi produk:
+- Membaca produk dari Supabase.
+- Pencarian nama/kategori/deskripsi/ukuran.
+- Filter Semua/Aktif/Disembunyikan.
+- Tambah produk.
+- Edit produk.
+- Hapus produk dengan konfirmasi.
+- Edit nama, harga, kategori, deskripsi, ukuran, URL foto, URL sosial, status aktif.
+- Foto yang dimasukkan pada form berupa URL gambar (satu per baris); upload file foto langsung dari galeri belum ditambahkan pada patch Android ini.
+- Tidak ada fitur stok dan tidak ada SQL migration.
+
+Halaman Pesanan:
+- Membaca riwayat dari NotificationInboxStore yang tersimpan lokal di HP.
+- Filter Pesanan (deteksi kata kunci), Semua, Tokopedia, TikTok, Instagram.
+- Menampilkan judul, isi preview, platform, waktu, dan tombol Buka Aplikasi Asli.
+- NotificationActionRegistry dipakai untuk membuka PendingIntent notifikasi yang masih aktif; jika sudah kedaluwarsa, mencoba membuka aplikasi seller.
+- Data notifikasi tidak dikirim ke Supabase melalui patch ini.
+
+BATASAN PENTING:
+- Tidak ditemukan tabel orders/order_notifications atau webhook order website pada sumber proyek yang tersedia.
+- Jadi halaman Pesanan saat ini hanya menampilkan notifikasi yang ditangkap secara lokal dari aplikasi Tokopedia Seller, TikTok Seller, dan Instagram. Notifikasi yang ditangkap belum tentu semuanya pesanan; filter Pesanan menggunakan pencocokan kata kunci dari preview notifikasi.
+- Notifikasi pesanan Website atau data lengkap marketplace (nomor pesanan, produk, jumlah, total, status) memerlukan sumber webhook/API resmi atau tabel notifikasi pesanan yang disiapkan di backend. Jangan menganggap data lengkap tersedia jika notifikasi aslinya tidak memuatnya.
+- Pastikan Notification Access di HP sudah diaktifkan untuk menerima notifikasi marketplace.
+- `MainActivity.java` patch mempertahankan menu Chat, badge unread Supabase, refresh 10 detik, izin notifikasi, dan pendaftaran token FCM.
+- Pastikan `NotificationInboxStore.java` dan `NotificationActionRegistry.java` yang sudah ada tetap berada di package com.stfashion.admin.
+
+Cara pemasangan:
+1. Backup MainActivity.java, activity_main.xml, dan AndroidManifest.xml.
+2. Ganti MainActivity.java dengan file dari paket.
+3. Tambahkan ProductActivity.java dan OrdersActivity.java ke app/src/main/java/com/stfashion/admin/.
+4. Ganti item_dashboard_products.xml dan item_dashboard_orders.xml di app/src/main/res/layout/.
+5. Tambahkan deklarasi activity ProductActivity dan OrdersActivity ke AndroidManifest.xml (atau gunakan manifest lengkap dari paket jika cocok dengan manifest proyek saat ini).
+6. Jangan mengganti SupabaseClient.java, ChatActivity.java, NotificationInboxStore.java,
+   NotificationActionRegistry.java, OmnichannelNotificationListenerService.java,
+   MyFirebaseMessagingService.java, LoginActivity.java, atau file Quick Reply.
+7. Build > Make Project.
+8. Uji halaman produk dengan hati-hati. Jangan hapus produk asli saat uji pertama.
+9. Untuk pengujian CRUD, buat produk uji dengan status nonaktif dan hapus hanya produk uji itu.
+10. Jika RLS menolak operasi, periksa policy tabel products untuk role authenticated admin. Jangan memakai service_role key di APK.

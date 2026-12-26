@@ -1,0 +1,29 @@
+ST.FASHION Admin - Patch Quick Reply Lokal
+
+Isi patch:
+1. ChatActivity.java
+   - Versi berdasarkan file ChatActivity.java yang Anda unggah.
+   - Menambahkan tombol "Balasan Cepat" di ruang percakapan.
+   - Menambahkan dialog pilih, tambah, edit, dan hapus template.
+   - Fungsi website/Supabase yang sudah ada tetap dipertahankan.
+
+2. QuickReplyStore.java
+   - Menyimpan template di SharedPreferences pada HP.
+   - Tidak membuat tabel Supabase atau Firebase.
+   - Menyediakan tiga template awal yang dapat diedit/dihapus.
+
+Cara memasang:
+1. Cadangkan ChatActivity.java lama.
+2. Salin kedua file ke:
+   app/src/main/java/com/stfashion/admin/
+3. Timpa ChatActivity.java dengan file dari patch.
+4. Tambahkan QuickReplyStore.java sebagai file baru.
+5. Jangan ubah AndroidManifest.xml atau build.gradle.kts untuk tahap Quick Reply ini.
+6. Di Android Studio pilih Build > Make Project atau Run 'app'.
+7. Buka Chat Pelanggan > pilih percakapan > tekan "Balasan Cepat".
+8. Uji pilih, tambah, edit, hapus template dan kirim satu balasan website.
+
+Catatan:
+- Quick Reply hanya mengisi kotak teks. Admin tetap menekan tombol Kirim.
+- Pada tahap ini pengiriman tetap menggunakan fungsi website/Supabase yang lama.
+- NotificationListenerService dan RemoteInput belum ditambahkan; itu tahap berikutnya setelah build dan uji Quick Reply berhasil.

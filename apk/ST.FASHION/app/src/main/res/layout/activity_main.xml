@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F7F4EF" tools:context=".MainActivity">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:fillViewport="true" android:clipToPadding="false" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="20dp" android:paddingTop="18dp" android:paddingEnd="20dp" android:paddingBottom="28dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="50dp" android:layout_height="50dp" android:background="@drawable/bg_stfashion_logo" android:gravity="center" android:text="ST" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ST.FASHION" android:textColor="#3F3028" android:textSize="19sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:letterSpacing="0.08" android:text="ADMIN WORKSPACE" android:textColor="#9A8879" android:textSize="9sp" android:textStyle="bold" />
+                </LinearLayout>
+                <TextView android:id="@+id/btnLogout" android:layout_width="wrap_content" android:layout_height="42dp" android:background="@drawable/bg_stfashion_logout" android:clickable="true" android:focusable="true" android:gravity="center" android:minWidth="76dp" android:paddingStart="13dp" android:paddingEnd="13dp" android:text="Keluar  ↗" android:textColor="#674C3C" android:textSize="12sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:background="@drawable/bg_stfashion_hero" android:orientation="vertical" android:padding="22dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_stfashion_hero_pill" android:paddingStart="10dp" android:paddingTop="6dp" android:paddingEnd="10dp" android:paddingBottom="6dp" android:text="✦  ADMIN CONTROL CENTER" android:textColor="#F5E7D8" android:textSize="9sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Selamat datang,\nAdmin ST.FASHION." android:textColor="#FFFFFF" android:textSize="25sp" android:lineSpacingExtra="2dp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:text="Pantau aktivitas toko dan layani pelanggan dari satu aplikasi." android:textColor="#E5D8CC" android:textSize="12sp" android:lineSpacingExtra="3dp" />
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <View android:layout_width="7dp" android:layout_height="7dp" android:background="@drawable/bg_stfashion_online_dot" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="7dp" android:text="Sistem Admin" android:textColor="#F5E7D8" android:textSize="11sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Akses cepat" android:textColor="#3F3028" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MENU UTAMA" android:textColor="#A18F80" android:textSize="9sp" android:textStyle="bold" android:letterSpacing="0.08" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/menuChat" android:layout_width="match_parent" android:layout_height="82dp" android:layout_marginTop="13dp" android:background="@drawable/bg_stfashion_card" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                <TextView android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/bg_stfashion_icon_green" android:gravity="center" android:text="💬" android:textSize="22sp" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chat Pelanggan" android:textColor="#44342B" android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Baca dan balas pesan pelanggan" android:textColor="#938477" android:textSize="11sp" />
+                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#9A8879" android:textSize="27sp" />
+            </LinearLayout>
+            <include layout="@layout/item_dashboard_products" />
+            <include layout="@layout/item_dashboard_orders" />
+            <include layout="@layout/item_dashboard_marketplace" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="27dp" android:gravity="center" android:text="ST.FASHION ADMIN  •  MADE FOR YOUR BUSINESS" android:textColor="#AD9F92" android:textSize="9sp" android:letterSpacing="0.04" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
